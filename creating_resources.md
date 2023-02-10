@@ -1,6 +1,5 @@
 # Creating new resources
-*Is a new property, class, or other term needed? Answer the following question.*
-> Is there an existing term which meets your needs?
+*Is a new property, class, or other term needed? View existing ontologies, consider whether existing terms meet your needs, and use or link to existing terms where possible.
 
 ![Decision tree: Is a new resource needed?](creating_resources.png)
 

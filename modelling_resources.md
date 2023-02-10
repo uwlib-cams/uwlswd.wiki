@@ -1,3 +1,0 @@
-# Modelling new resources
-🚧🚧🚧
-
