@@ -1,5 +1,6 @@
 # File naming conventions
-## For UWLSWD entity-description datasets and vocabularies
+
+## UWLSWD description datasets and vocabularies
 For each dataset, process the value of the `dct:title` describing the dataset (use `en` title values if internationalized titles are available) to create or update filenames as follows:
 - Lowercase all letters
 - Strip the special characters such as colons [`:`] and apostrophes [`'`]
@@ -7,9 +8,17 @@ For each dataset, process the value of the `dct:title` describing the dataset (u
 - Strip any leading or trailing whitespace
 - Replace internal whitespace with an underscore
 
-## Examples
+### Examples
 | `dct:title` | file name |
 |---|---|
 | The Smiths' Adventure | the_smiths_adventure.rdf |
 | UW Libraries: Archaeological Relics | uw_libraries_archaeological_relics.ttl |
+
+## UWLSWD DOI metadata instances
+Use portion of the DOI following the last slash ('/). When downloading DataCite XML from DataCite Fabrica, this will be the default file name.
+
+### Examples
+| `dct:title` | file name |
+|---|---|
+| Newspaper Genre List | uwlib.55.d.xml |
 
