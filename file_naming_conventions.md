@@ -4,9 +4,9 @@
 For each dataset, process the value of the `dct:title` describing the dataset (use `en` title values if internationalized titles are available) to create or update filenames as follows:
 - Lowercase all letters
 - Strip the special characters such as colons [`:`] and apostrophes [`'`]
-- Normalize whitespace
-- Strip any leading or trailing whitespace
-- Replace internal whitespace with an underscore
+- Normalize whitespace, and then
+    - Strip any leading or trailing whitespace
+    - Replace internal whitespace with an underscore
 
 ### Examples
 | `dct:title` | file name |
