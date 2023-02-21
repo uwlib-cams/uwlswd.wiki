@@ -57,27 +57,33 @@ The following properties are required:<br>
     - value must be the web document containing the property definition
     - if the base DOI is used for the property, the value will be:
         - https://doi.org/10.6069/uwlib.55.d.3
-rdfs:label
-    value is a Literal; add a language tag
-rdfs:comment
-    value is a description of the property.
+* rdfs:label
+    - value is a Literal; add a language tag
+* rdfs:comment
+    - value is a description of the property.<br>
 
-If the class is a subclass of another class, the following is required:
-rdfs:subClassOf
+If the class is a subclass of another class, the following is required:<br>
+* rdfs:subClassOf
 
-## 3. Minimal description of a concept:
-The concept must be assigned a persistent identifier.
-At present DOIs are preferred.
-The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended.
-skos:inScheme
-    base DOI of the document containig the concept definition 
-skos:prefLabel
-    use language tag
+## 3. Minimal description of a concept:<br>
+The concept must be assigned a persistent identifier.<br>
+At present DOIs are preferred.<br>
+The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended.<br>
+The following properties are required:<br>
+* skos:inScheme
+    - base DOI of the document containig the concept definition 
+* skos:prefLabel
+    - use language tag
 skos:definition
-
+    - use language tag
  
-## 4. Minimal descrption of a concept scheme:
-The concept scheme must be assigned a persistent identifier.
-At present DOIs are preferred.
-
-
+## 4. Minimal description of a concept scheme:<br>
+The concept scheme must be assigned a persistent identifier.<br>
+At present DOIs are preferred.<br>
+* dct:title
+    - use language tag
+* dct:descirption
+    - use language tag
+* dct:publisher
+    - value should be an IRI for University of Washington Libraries; for example:
+        - http://viaf.org/viaf/139541794
