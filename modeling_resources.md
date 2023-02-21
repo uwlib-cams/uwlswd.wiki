@@ -63,7 +63,7 @@ The following properties are required:<br>
     - value is a description of the property.<br>
 
 If the class is a subclass of another class, the following is required:<br>
-* rdfs:subClassOf
+* rdfs:subPropertyOf
 
 ## 3. Minimal description of a concept:<br>
 The concept must be assigned a persistent identifier.<br>
@@ -74,7 +74,7 @@ The following properties are required:<br>
     - base DOI of the document containig the concept definition 
 * skos:prefLabel
     - use language tag
-skos:definition
+* skos:definition
     - use language tag
  
 ## 4. Minimal description of a concept scheme:<br>
