@@ -31,6 +31,6 @@ Use portion of the DOI following the last slash ('/). When downloading DataCite 
 
 ### Examples
 | `dct:title` | DOI | file name |
-|---|---|
+|---|---|---|
 | Newspaper Genre List | 10.6069/UWLIB.55.D.5 | uwlib.55.d.xml |
 
