@@ -1,6 +1,12 @@
-# File naming conventions
+# Naming conventions
 
-## UWLSWD description datasets and vocabularies
+## UWLSWD dataset and vocabulary GitHub repository names
+🚧🚧🚧
+
+### Examples
+🚧🚧🚧
+
+## UWLSWD dataset and vocabulary file names
 For each dataset, process the value of the `dct:title` describing the dataset (use `en` title values if internationalized titles are available) to create or update filenames as follows:
 - Lowercase all letters
 - Strip the special characters such as colons [`:`] and apostrophes [`'`]
@@ -18,7 +24,7 @@ For each dataset, process the value of the `dct:title` describing the dataset (u
 - Use the file extension `.jsonld` for JSON-LD files
 - Use the file extension `.rdf` for RDF/XML files
 
-## UWLSWD DOI metadata instances\*
+## UWLSWD DOI metadata files\*
 Use portion of the DOI following the last slash ('/). When downloading DataCite XML from DataCite Fabrica, this will be the default file name.
 
 \*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in uwlswd_metadata duplicate metadata submitted to DataCite.
