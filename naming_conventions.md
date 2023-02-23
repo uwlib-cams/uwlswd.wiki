@@ -30,7 +30,7 @@ Use portion of the DOI following the last slash ('/). When downloading DataCite 
 \*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd_metadata](https://github.com/uwlib-cams/uwlswd_metadata) duplicate metadata submitted to DataCite.
 
 ### Examples
-| `dct:title` | DOI | file name |
+| title | DOI | file name |
 |---|---|---|
 | Newspaper Genre List | 10.6069/UWLIB.55.D.5 | uwlib.55.d.xml |
 
