@@ -1,4 +1,3 @@
 # CONTENTS
-- [Creating new terms](creating_resources)
-- [Modeling new terms](modeling_resources)
+- [Guidelines](guidelines)
 - [Naming conventions](naming_conventions)
