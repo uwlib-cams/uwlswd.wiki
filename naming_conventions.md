@@ -2,6 +2,7 @@
 
 ## UWLSWD GitHub repository names
 **🚧 DRAFT GUIDANCE 🚧**  
+
 Assign repository names based on categorization of resources as follows:  
 1. Datasets:   
 
@@ -25,6 +26,7 @@ Devise repository name as follows:
 
 ## UWLSWD dataset and vocabulary file names
 **🚧 DRAFT GUIDANCE 🚧**  
+
 For each dataset, vocabulary, or concept scheme, use the `dct:title` or other property value naming the resource to devise a file name. Use an `@en` values if multilingual resource names are are available.  
 Create filenames as follows:
 - Lowercase all letters
@@ -45,7 +47,8 @@ File extensions:
 - Use file extension `.rdf` for RDF/XML files
 
 ## UWLSWD DOI (DataCite) metadata file\* names
-**🚧 DRAFT GUIDANCE 🚧**    
+**🚧 DRAFT GUIDANCE 🚧**  
+
 Use portion of the DOI following the last slash ('/). When downloading DataCite XML from DataCite Fabrica, this will be the default file name.
 
 \*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd_metadata](https://github.com/uwlib-cams/uwlswd_metadata) duplicate metadata submitted to DataCite.
