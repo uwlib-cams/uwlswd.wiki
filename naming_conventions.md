@@ -4,18 +4,14 @@
 **🚧 DRAFT GUIDANCE 🚧**  
 
 Assign repository names based on categorization of resources as follows:  
-1. Datasets:   
-
+### 1. Datasets:   
 *Data describing bibliographic entities, for example the dataset [Instances of the Agent Class](https://doi.org/10.6069/uwlib.55.A.3.6).*  
 
-Devise repository name as follows:
 `uwlswd_datasets` + OPTIONAL `_[brief descriptive term or phrase]`
 
-2. Vocabularies:  
-
+### 2. Vocabularies:  
 *Data defining terms for use in resource description, for example the [Newspaper Genre List](https://doi.org/10.6069/uwlib.55.d.5).*  
 
-Devise repository name as follows:  
 `uwlswd_vocabs` + OPTIONAL `_[brief descriptive term or phrase]`
 
 ### Examples
