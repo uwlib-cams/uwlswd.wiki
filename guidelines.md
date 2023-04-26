@@ -41,63 +41,63 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
 
 #### 1. Minimal description of a class
 - The class must be assigned a persistent identifier.
- - At present DOIs are preferred.
-- The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.1#
+    - At present DOIs are preferred.
+    - The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.1#
 - The following properties are required:
-- rdf:type
-- Value must be rdfs:Class or a subclass
-- rdfs:isDefinedBy
-- Value must be the web document containing the class definition
-- If the base DOI is used for the class, the value will be: https://doi.org/10.6069/uwlib.55.d.1
-- rdfs:label
-- Value is a Literal; add a language tag
-- rdfs:comment
-- Value is a description of the class
-- rdfs:subClassOf\*
-- \* *Required if the class is a subclass of another class*
+    - rdf:type
+        - Value must be rdfs:Class or a subclass
+    - rdfs:isDefinedBy
+        - Value must be the web document containing the class definition
+        - If the base DOI is used for the class, the value will be: https://doi.org/10.6069/uwlib.55.d.1
+    - rdfs:label
+        - Value is a Literal; add a language tag
+    - rdfs:comment
+        - Value is a description of the class
+    - rdfs:subClassOf\*
+        - \* *Required if the class is a subclass of another class*
 
 #### 2. Minimal description of a property
 - The property must be assigned a persistent identifier
-- At present DOIs are preferred
-- The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.3#
+    - At present DOIs are preferred
+    - The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.3#
 - The following properties are required:
-- rdf:type
-- Value must be rdfs:Property of a subclass
-- rdfs:isDefinedBy
-- Value must be the web document containing the property definition
-- If the base DOI is used for the property, the value will be: https://doi.org/10.6069/uwlib.55.d.3
-- rdfs:label
-- Value is a Literal; add a language tag
-- rdfs:comment
-- Value is a description of the property
-- rdfs:subPropertyOf\*
-- \* *Required if the class is a subproperty of another property*
+    - rdf:type
+        - Value must be rdfs:Property of a subclass
+    - rdfs:isDefinedBy
+        - Value must be the web document containing the property definition
+        - If the base DOI is used for the property, the value will be: https://doi.org/10.6069/uwlib.55.d.3
+    - rdfs:label
+        - Value is a Literal; add a language tag
+    - rdfs:comment
+        - Value is a description of the property
+    - rdfs:subPropertyOf\*
+        - \* *Required if the class is a subproperty of another property*
 
 #### 3. Minimal description of a concept
 - The concept must be assigned a persistent identifier.
-- At present DOIs are preferred
-- The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended
+    - At present DOIs are preferred
+    - The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended
 - The following properties are required:
-- rdf:type
-- skos:inScheme
-- At present DOIs are preferred
-- Base DOI of the document containing the concept definition: TBD
-- skos:prefLabel
-- Use language tag
-- skos:definition
-- Use language tag
+    - rdf:type
+    - skos:inScheme
+        - At present DOIs are preferred
+        - Base DOI of the document containing the concept definition: TBD
+    - skos:prefLabel
+        - Use language tag
+    - skos:definition
+        - Use language tag
 
 #### 4. Minimal description of a concept scheme
 - The concept scheme must be assigned a persistent identifier.
-- At present DOIs are preferred.
-- Base DOI TBD
+    - At present DOIs are preferred.
+    - Base DOI TBD
 - The following properties are required:
-- dct:title
-- Use language tag
-- dct:description
-- Use language tag
-- dct:publisher
-- Value should be an IRI for University of Washington Libraries; for example: http://viaf.org/viaf/139541794
+    - dct:title
+        - Use language tag
+    - dct:description
+        - Use language tag
+    - dct:publisher
+        - Value should be an IRI for University of Washington Libraries; for example: http://viaf.org/viaf/139541794
 
 > ## STEP \#4 [SPECIFY AN APPROPRIATE LICENSE](https://www.w3.org/TR/ld-bp/#LICENSE):
 > Specify an appropriate open data license. Data reuse is more likely to occur when there is a clear statement about the origin, ownership and terms related to the use of the published data.
