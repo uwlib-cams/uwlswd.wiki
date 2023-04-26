@@ -7,8 +7,7 @@ University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datas
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
 
-**ℹ️**
-***Hyland, Bernadette, Ghislain Atemezing, and Boris Villazón-Terrazas, eds. “Best Practices for Publishing Linked Data: W3C Working Group Note 09 January 2014.” W3C, January 9, 2014. http://www.w3.org/TR/ld-bp/.***
+**ℹ️** ***Hyland, Bernadette, Ghislain Atemezing, and Boris Villazón-Terrazas, eds. “Best Practices for Publishing Linked Data: W3C Working Group Note 09 January 2014.” W3C, January 9, 2014. http://www.w3.org/TR/ld-bp/.***
 
 The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where applicable, information specific to UWLSWD linked-data publishing practices is added below these headings. 
 
@@ -22,7 +21,7 @@ For further information please contact SHAREDNETID at UW.EDU [?].
 
 ### UWLSWD publishing practices
 
-#### Creating New Resources?
+#### Creating new resources?
 
 *Is a new property, class, or other term needed for the data you want to create?*
 
