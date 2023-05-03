@@ -21,9 +21,8 @@ Assign repository names based on categorization of resources as follows:
 | uwlswd_datasets_dpla | 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
 
 ## UWLSWD dataset and vocabulary file names
-**🚧 DRAFT GUIDANCE 🚧**  
-
 For each dataset, vocabulary, or concept scheme, use the `dct:title` or other property value naming the resource to devise a file name. Use an `@en` values if multilingual resource names are are available.  
+Do not include version numbers in filenames.  
 Create filenames as follows:
 - Lowercase all letters
 - Strip special characters such as colons [`:`] and apostrophes [`'`]
@@ -43,8 +42,6 @@ File extensions:
 - Use file extension `.rdf` for RDF/XML files
 
 ## UWLSWD DOI (DataCite) metadata file\* names
-**🚧 DRAFT GUIDANCE 🚧**  
-
 Use portion of the DOI following the last slash ('/). When downloading DataCite XML from DataCite Fabrica, this will be the default file name.
 
 \*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd_metadata](https://github.com/uwlib-cams/uwlswd_metadata) duplicate metadata submitted to DataCite.
