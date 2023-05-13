@@ -1,4 +1,4 @@
-\[ THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*  \]
+\[ &#x1f6a7; THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*  \]
 \* *Restricted access* 
 
 # University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
