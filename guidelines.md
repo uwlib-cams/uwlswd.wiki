@@ -11,7 +11,7 @@ This wiki page is intended to provide guidance for Libraries’ stakeholders con
 
 The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where applicable, information specific to UWLSWD linked-data publishing practices is added below these headings. 
 
-For further information please contact SHAREDNETID at UW.EDU [?].
+For further information please contact [ries07@uw.edu](mailto:ries07@uw.edu).
 
 > ## STEP \#1 [PREPARE STAKEHOLDERS](https://www.w3.org/TR/ld-bp/#PREPARE):
 > Prepare stakeholders by explaining the process of creating and maintaining Linked Open Data.
