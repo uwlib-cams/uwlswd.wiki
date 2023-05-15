@@ -1,5 +1,5 @@
-\[ &#x1f6a7; THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*    
-\* *Restrictied access* \]
+\[ &#x1f6a7; THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*\]  
+\* *Restricted access* 
 
 # University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
 
@@ -9,6 +9,7 @@ This wiki page is intended to provide guidance for Libraries’ stakeholders con
 
 > -----
 > **Hyland, Bernadette, Ghislain Atemezing, and Boris Villazón-Terrazas, eds. “Best Practices for Publishing Linked Data: W3C Working Group Note 09 January 2014.” W3C, January 9, 2014. http://www.w3.org/TR/ld-bp/.**
+
 > -----
 
 The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings. 
