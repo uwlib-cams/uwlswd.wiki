@@ -1,5 +1,5 @@
-\[ &#x1f6a7; THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*  \]
-\* *Restricted access* 
+\[ &#x1f6a7; THIS IS A DOCUMENT PREVIEW: EDIT AND COMMENT IN [THE ONLINE DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing)\*    
+\* *Restrictied access* \]
 
 # University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
 
@@ -7,11 +7,13 @@ University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datas
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
 
-**ℹ️** ***Hyland, Bernadette, Ghislain Atemezing, and Boris Villazón-Terrazas, eds. “Best Practices for Publishing Linked Data: W3C Working Group Note 09 January 2014.” W3C, January 9, 2014. http://www.w3.org/TR/ld-bp/.***
+> -----
+> **Hyland, Bernadette, Ghislain Atemezing, and Boris Villazón-Terrazas, eds. “Best Practices for Publishing Linked Data: W3C Working Group Note 09 January 2014.” W3C, January 9, 2014. http://www.w3.org/TR/ld-bp/.**
+> -----
 
-The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where applicable, information specific to UWLSWD linked-data publishing practices is added below these headings. 
+The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings. 
 
-For further information please contact [ries07@uw.edu](mailto:ries07@uw.edu).
+For further information please contact ries07@uw.edu.
 
 > ## STEP \#1 [PREPARE STAKEHOLDERS](https://www.w3.org/TR/ld-bp/#PREPARE):
 > Prepare stakeholders by explaining the process of creating and maintaining Linked Open Data.
@@ -19,15 +21,13 @@ For further information please contact [ries07@uw.edu](mailto:ries07@uw.edu).
 > ## STEP \#2 [SELECT A DATASET](https://www.w3.org/TR/ld-bp/#SELECT):
 > Select a dataset that provides benefit to others for reuse.
 
-### UWLSWD publishing practices
-
-#### Creating new resources?
+### Creating New Resources?
 
 *Is a new property, class, or other term needed for the data you want to create?*
 
 Before answering 'yes,' review existing ontologies in the appropriate knowledge domain(s), consider whether existing terms meet your needs, and [reuse terms from well-known and stable sources](#evaluating-and-using-existing-terms) wherever possible.
 
-#### Identifying existing ontologies
+### Identifying existing ontologies
 
 The [DCMI Metadata Terms](http://dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/), [schema.org](https://schema.org/), and the [RDA Registry](https://www.rdaregistry.info/) are well-known and well-used sources for descriptive terms in general-purpose and information domains. However, a growing number of ontologies, schemas, and vocabularies are available online, and include terms to meet a huge variety of use cases in diverse knowledge domains. Along with web search engines, dedicated ontology-search sites such as [LOV](https://lov.linkeddata.es/dataset/lov/) and [Bartoc](https://bartoc.org/) can be used to search for ontologies and vocabularies in specific domains.
 
@@ -36,19 +36,16 @@ For more information about evaluating possible sources of terms to use in your d
 > ## STEP \#3 [MODEL THE DATA](https://www.w3.org/TR/ld-bp/#MODEL):
 > Modeling Linked Data involves representing data objects and how they are related in an application-independent way.
 
-### UWLSWD publishing practices
 Modeling for UW Libraries Semantic Web Data is, at this point, done according to resource type. Below are the minimum requirements for describing selected types of resources. More properties may be added as needed by any given project.
 
-#### 1. Minimal description of a class
-- The class must be assigned a persistent identifier.
-    - At present DOIs are preferred.
-    - The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.1#
+### 1. Minimal description of a class
+- The class must be assigned a persistent identifier
+    - At present DOIs are preferred
 - The following properties are required:
     - rdf:type
         - Value must be rdfs:Class or a subclass
     - rdfs:isDefinedBy
         - Value must be the web document containing the class definition
-        - If the base DOI is used for the class, the value will be: https://doi.org/10.6069/uwlib.55.d.1
     - rdfs:label
         - Value is a Literal; add a language tag
     - rdfs:comment
@@ -56,25 +53,23 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
     - rdfs:subClassOf\*
         - \* *Required if the class is a subclass of another class*
 
-#### 2. Minimal description of a property
+### 2. Minimal description of a property
 - The property must be assigned a persistent identifier
     - At present DOIs are preferred
-    - The base DOI currently in use: https://doi.org/10.6069/uwlib.55.d.3#
 - The following properties are required:
     - rdf:type
         - Value must be rdfs:Property of a subclass
     - rdfs:isDefinedBy
         - Value must be the web document containing the property definition
-        - If the base DOI is used for the property, the value will be: https://doi.org/10.6069/uwlib.55.d.3
     - rdfs:label
-        - Value is a Literal; add a language tag
-    - rdfs:comment
-        - Value is a description of the property
-    - rdfs:subPropertyOf\*
-        - \* *Required if the class is a subproperty of another property*
+      - Value is a Literal; add a language tag
+      - rdfs:comment
+    - Value is a description of the property
+       - rdfs:subPropertyOf\*
+    - \* *Required if the class is a subproperty of another property*
 
-#### 3. Minimal description of a concept
-- The concept must be assigned a persistent identifier.
+### 3. Minimal description of a concept
+- The concept must be assigned a persistent identifier
     - At present DOIs are preferred
     - The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended
 - The following properties are required:
@@ -87,10 +82,9 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
     - skos:definition
         - Use language tag
 
-#### 4. Minimal description of a concept scheme
-- The concept scheme must be assigned a persistent identifier.
-    - At present DOIs are preferred.
-    - Base DOI TBD
+### 4. Minimal description of a concept scheme
+- The concept scheme must be assigned a persistent identifier
+    - At present DOIs are preferred
 - The following properties are required:
     - dct:title
         - Use language tag
@@ -108,9 +102,7 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
 > ## STEP \#6 [USE STANDARD VOCABULARIES](https://www.w3.org/TR/ld-bp/#VOCABULARIES):
 > Describe objects with previously defined vocabularies whenever possible. Extend standard vocabularies where necessary, and create vocabularies (only when required) that follow best practices whenever possible.
 
-### UWLSWD publishing practices
-
-#### Evaluating and using existing terms
+### Evaluating and using existing terms
 
 As stated in the W3C’s Best Practices for Publishing Linked Data, “it is best practice to use or extend an existing vocabulary before creating a new vocabulary.”
 
@@ -118,22 +110,22 @@ The first step in selecting an existing term for re-use is determining whether o
 
 Following this, each term being considered for use in your data must be evaluated individually. Term labels often provide helpful information but they are not sufficient for this evaluation. At a bare minimum, the following characteristics should be reviewed when selecting a property, class, concept scheme, or concept for use in your data:
 
-##### Label
+#### Label
 
 - In RDF representations, term labels are commonly provided using the property [rdfs:label](https://www.w3.org/TR/rdf-schema/#ch_label). 
 
-##### Definition or description
+#### Definition or description
 
 - Both RDF and human-readable representations of terms should include some natural-language explanation of what the term is or does.
 - For concepts modeled using the Simple Knowledge Organization System (SKOS), [skos:definition](https://www.w3.org/2009/08/skos-reference/skos.html#definition), [skos:scopeNote](https://www.w3.org/TR/skos-reference/#scopeNote), and [skos:note](https://www.w3.org/2009/08/skos-reference/skos.html#note) may be used to provide such information.
 - In RDF representations of properties and classes, [rdfs:comment](https://www.w3.org/TR/rdf-schema/#ch_comment), [dce:description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/elements/1.1/description), and skos:definition may be used to provide this information.
 
-##### Domain (for properties)
+#### Domain (for properties)
 
 - If the property definition includes a [domain](https://www.w3.org/TR/rdf-schema/#ch_domain), this value should be compared with [rdf:type](https://www.w3.org/1999/02/22-rdf-syntax-ns#type)(s) of resources in your data which you want to describe using the property. Do the values align? If they don’t align explicitly, could the type(s) of resources you need to describe be defined as a subclass of a class within the property’s domain?
 - Likewise, the domains of properties you’ll use in your data are important to consider when evaluating an instance of [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class) for typing resources in your dataset.
 
-##### Range (for properties)
+#### Range (for properties)
 
 - If the property definition includes a [range](https://www.w3.org/TR/rdf-schema/#ch_range), this value should be considered alongside the values you expect to use for the property in your data.
     - If you’ll provide alphanumeric values for the property, does its range include the class [rdfs:Literal](https://www.w3.org/TR/rdf-schema/#ch_literal)?
