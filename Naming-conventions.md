@@ -1,24 +1,17 @@
 # Naming conventions
+**🚧 DRAFT GUIDANCE 🚧** 
 
 ## GitHub repository names
-**🚧 DRAFT GUIDANCE 🚧**  
+Assign repository names as follows:  
 
-Assign repository names based on categorization of resources as follows:  
-### 1. Datasets
-*Data describing bibliographic entities, for example the dataset [Instances of the Agent Class](https://doi.org/10.6069/uwlib.55.A.3.6).*  
-
-`uwlswd_datasets` + OPTIONAL `_[brief descriptive term or phrase]`
-
-### 2. Vocabularies
-*Data defining terms for use in resource description, for example the [Newspaper Genre List](https://doi.org/10.6069/uwlib.55.d.5).*  
-
-`uwlswd_vocabs` + OPTIONAL `_[brief descriptive term or phrase]`
+`uwlswd_` + `[brief descriptive term or phrase; words separated by underscores]`
 
 ### Examples
 | repository name | DOI(s) | description |
 |---|---|---|
 | uwlswd_vocabs | 10.6069/uwlib.55.b.1, 10.6069/uwlib.55.b.2, 10.6069/uwlib.55.b.3, 10.6069/uwlib.55.d.2, 10.6069/uwlib.55.d.4 | Linked Data Platform Vocabulary, RDF Vocabulary for Linked Data Processes, Linked Data Vocabularies: Children's Literature Categories, Linked Data Platforms, University of Washington Libraries RDA Application Profile Extension |
 | uwlswd_datasets_dpla | 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
+| uwlswd_ngl | 10.6069/uwlib.55.d.5 | Newspaper Genre List |
 
 ## Dataset and vocabulary file names
 For each dataset, vocabulary, or concept scheme, use the `dct:title` or other property value naming the resource to devise a file name. Use an `@en` values if multilingual resource names are are available.  
