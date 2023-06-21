@@ -1,4 +1,4 @@
 # CONTENTS
 - [Guidelines](guidelines)
-- [Naming conventions](naming_conventions)
+- [Naming conventions](naming-conventions)
 - [Notes](notes)
