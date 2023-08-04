@@ -17,9 +17,10 @@ Assign repository names as follows:
 ## File names
 *For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames. Create filenames as follows:
 - LOWERCASE: all letters
-- STRIP: apostrophe/single quote [`'`], double quote [`"`], ...
-- REPLACE WITH UNDERSCORE: internal whitespace, [`_`]: colon [`:`], semicolon [`;`], ...
+- STRIP: apostrophe/single quote [`'`], double quote [`"`], colon [`:`], semicolon [`;`]
 - NORMALIZE whitespace, STRIP leading or trailing whitespace
+- REPLACE: internal whitespace with underscore [`_`]
+
 
 ### Examples
 | `dct:title` | file name |
