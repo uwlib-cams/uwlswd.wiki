@@ -11,7 +11,7 @@ Assign repository names as follows:
 |---|---|---|
 | uwlswd_vocabs | 10.6069/uwlib.55.b.1, 10.6069/uwlib.55.b.2, 10.6069/uwlib.55.b.3, 10.6069/uwlib.55.d.2, 10.6069/uwlib.55.d.4 | Linked Data Platform Vocabulary, RDF Vocabulary for Linked Data Processes, Linked Data Vocabularies: Children's Literature Categories, Linked Data Platforms, University of Washington Libraries RDA Application Profile Extension |
 | uwlswd_ngl | 10.6069/uwlib.55.d.5 | Newspaper Genre List |
-| uwlswd_datasets_dpla | 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
+| uwlswd_datasets| 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
 
 
 ## Dataset and vocabulary file names
