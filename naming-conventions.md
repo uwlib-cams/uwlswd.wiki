@@ -35,7 +35,7 @@ Assign repository names as follows:
 ## DOI metadata file\* names
 Use portion of the DOI following `10.6069/` as file name. 
 
-\*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd_metadata](https://github.com/uwlib-cams/uwlswd_metadata) duplicate metadata submitted to DataCite.
+\*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd/DataCite](https://github.com/uwlib-cams/uwlswd/tree/main/DataCite) duplicate metadata submitted to DataCite.
 
 ### Examples
 | title | DOI | file name\*\* |
