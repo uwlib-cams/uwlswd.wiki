@@ -1,4 +1,5 @@
 # Steps for Creating New UWLSWD Resources
+:file_folder::collision::hammer:
 
 ## 1. Create Dataset
 
