@@ -22,7 +22,7 @@ Once the draft DOI has been created in DataCite, insert the DOI as appropriate i
 
 ## 5. Run main.py to serialize data
 
-main.py (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the turtle, n-trible, json, and xhtml + rdfa serializations of the data.
+[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and XHTML + RDFa serializations of the data.
 
 ### Running the script
 &#x1F6A7;&#x1F6A7;&#x1F6A7;
@@ -39,7 +39,7 @@ Once this is confirmed, you will be prompted to enter:
 
 1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/cpayn/saxon11`)
 2. The Saxon HE version number
-3. The relative directory path to the rdf file (or directory containing multiple rdf files) for the script to serialize
+3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
 
 For dependencies and more details on running the script, see [UWLSWD Serialization](serialization_workflow).
 
