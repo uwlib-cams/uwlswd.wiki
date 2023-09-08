@@ -84,15 +84,121 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Use language tag
 
 ### 4. Minimal description of a concept scheme
-- The concept scheme must be assigned a persistent identifier
-    - At present DOIs are preferred
-- The following properties are required:
-    - dct:title
-        - Use language tag
-    - dct:description
-        - Use language tag
-    - dct:publisher
-        - Value should be an IRI for University of Washington Libraries; for example: http://viaf.org/viaf/139541794
+- The following elements are required:
+    - rdf:Description
+        - Serves as the root for description of the ConceptScheme.
+        - Not repeatable.
+    - rdf:Description/@rdf:about
+        - Value is the persistent IRI for the ConceptScheme.
+        - At present, DOIs are preferred.
+    - rdf:Description/rdf:type/@rdf:resource
+        - Intended to be the specific type of resource; in this case, a SKOS ConceptScheme.
+        - Value of rdf:resource is http://www.w3.org/2004/02/skos/core#ConceptScheme.
+        - IRI value only.
+    - rdf:Description/schema:additionalType
+        - Literal value taken from the DataCite controlled list "resourceTypeGeneral" published in Appendix 1 of the [Datacite Schema 4.4](http://schema.datacite.org/meta/kernel-4.4/doc/DataCite-MetadataKernel_v4.4.pdf).
+        - For a ConceptScheme, the value will be "Dataset."
+        - Insert @xml:lang with appropriate value.
+        - Not repeatable.
+    - rdf:Description/dc:creator
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Enter the label for the creator(s).
+        - If IRI for creator is known, use dct:creator (see "The following elements are recommended" below).
+        - Anticipated value is "University of Washington Libraries."
+        - Repeatable.
+    - rdf:Description/dct:title
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Enter the title; there are no rules for formulating original titles at present.
+        - Not repeatable.
+    - rdf:Description/dc:publisher
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Enter the label for the publisher.
+        - If IRI for publisher is known, use dct:publisher (see "The following elements are recommended" below).
+        - Anticipated value is "University of Washington Libraries."
+        - Repeatable.
+    - rdf:Description/dct:issued
+        - Literal value.
+        - Enter date published. Year only (YYYY) is preferred.
+        - Not repeatable.
+    - rdf:Description/dc:language
+        - Literal value.
+        - Enter the primary language(s) of the ConceptScheme.
+            - Use a language code.
+                - Follow guidelines in [IETF RFC 5646](https://www.rfc-editor.org/info/bcp47).
+                    - UW Libraries has a [helpful synopsis](https://www.lib.washington.edu/cams/swr/language-tags) of the guidelines.
+                - English code is "en."
+        - Repeatable.
+    - rdf:Description/dct:format/@resource
+        - IRI value.
+        - Describes format of the RDF/XML ConceptScheme.
+        - Take value from W3C's ["Unique URIs for File Formats"](http://www.w3.org/ns/formats).
+        - Not repeatable.
+    - rdf:Description/dct:hasFormat/@resource
+        - IRI value.
+        - Describe all other formats in which the ConceptSceme is published.
+            - At present, UW Libraries publishes all datasets as RDF/XML, JSON-LD, N-Triples, Turtle, and RDFa-in-HTML.
+        - Take value from W3C's ["Unique URIs for File Formats"](http://www.w3.org/ns/formats).
+        - Repeatable.
+    - rdf:Description/dct:license/@rdf:resource
+        - IRI value.
+        - Enter the IRI of the appropriate [Creative Commons license](https://creativecommons.org/licenses/).
+        - Not repeatable.
+    - rdf:Description/dct:description
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Every ConceptScheme must have a description.
+        - Repeatable.
+    - rdf:Description/schema:version
+        - Literal value.
+        - Enter a version number that agrees with [SchemaVer](https://docs.snowplow.io/docs/pipeline-components-and-applications/iglu/common-architecture/schemaver/).
+            - Format of the version is 1-0-1.
+                - The first number increments as major changes to the ConceptScheme are introduced.
+                - The second number increments as minor, backward-compatible changes are introduced.
+                - The third number increments as patches, also backward-compatible, are introduced.
+        - Not repeatable.
+- The following elements are recommended:
+    - rdf:Description/dct:creator/@rdf:resource
+        - IRI value.
+        - Use when the IRI for a creator is known.
+        - Anticipated value is the IRI for UW Libraries, http://viaf.org/viaf/139541794.
+        - Repeatable.
+    - rdf:Description/dct:alternative
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Enter an alternative title; there are no rules for formulating original titles at present.
+        - Repeatable.
+    - rdf:Description/dct:publisher
+        - IRI value.
+        - Use when the IRI for a publisher is known.
+        - Anticipated value is the IRI for UW Libraries, http://viaf.org/viaf/139541794.
+        - Repeatable.
+    - rdf:Description/dc:contributor
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Enter the label for the contributor(s) if known.
+        - All contributors should be entered as a literal value of dc:contributor.
+            - If IRI for contributor is known, use dct:contibutor (see directly below).
+        - Repeatable.
+    - rdf:Description/dct:contributor/@rdf:resource
+        - IRI value.
+        - Use when the IRI for a contributor is known.
+        - Repeatable.
+    - rdf:Description/dct:source/@rdf:resource
+        - IRI value.
+        - Use when IRI for the source of the COnceptScheme is known.
+            - If the source is known but the IRI of the source is knot known, OK to use dc:source with a literal value.
+        - Repeatable.
+    - rdf:Description/skos:scopeNote
+        - Literal value.
+        - Use for a proper scope note.
+        - Repeatable.
+    - rdf:Description/dct:provenance
+        - IRI value.
+        - Use when a provenance statement is appropriate.
+        - The provenance statement should be created as a resource in the dataset ["Instances of the ProvenanceStatement Class"](https://doi.org/10.6069/uwlswd.2e2b-y833).
 
 > ## STEP \#4 [SPECIFY AN APPROPRIATE LICENSE](https://www.w3.org/TR/ld-bp/#LICENSE):
 > Specify an appropriate open data license. Data reuse is more likely to occur when there is a clear statement about the origin, ownership and terms related to the use of the published data.
