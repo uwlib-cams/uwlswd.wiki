@@ -70,18 +70,32 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
     - \* *Required if the class is a subproperty of another property*
 
 ### 3. Minimal description of a concept
-- The concept must be assigned a persistent identifier
-    - At present DOIs are preferred
-    - The base DOI should be equivalent to the concept scheme containing the concept definition with a hash appended
-- The following properties are required:
-    - rdf:type
-    - skos:inScheme
-        - At present DOIs are preferred
-        - Base DOI of the document containing the concept definition: TBD
-    - skos:prefLabel
-        - Use language tag
-    - skos:definition
-        - Use language tag
+- The following elements are required:
+    - rdf:Description
+        - Serves as the root for description of the Concept.
+        - Not repeatable.
+    - rdf:Description/@rdf:about
+        - Value is the persistent IRI for the Concept.
+        - The IRI is a fragment identifier appended to the IRI of the ConceptScheme.
+        - At present, DOIs are preferred.
+    - rdf:Description/rdf:type/@rdf:resource
+        - Type of resource.
+        - Anticipated value of @rdf:resource: http://www.w3.org/2004/02/skos/core#Concept.
+        - IRI value only.
+        - rdf:type is repeatable.
+    - rdf:Decription/skos:inScheme/@rdf:resource
+        - IRI value.
+        - Anticipated value is the IRI of the ConceptScheme.
+        - skos:inScheme is not repeatable.
+    - rdf:Description/skos:prefLabel
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - Not repeatable.
+    - rdf:Description/skos:definition
+        - Literal value.
+        - Insert @xml:lang with appropriate value.
+        - All concepts must have a definition.
+        - Not repeatable.
 
 ### 4. Minimal description of a concept scheme
 - The following elements are required:
@@ -95,6 +109,7 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Intended to be the specific type of resource; in this case, a SKOS ConceptScheme.
         - Value of rdf:resource is http://www.w3.org/2004/02/skos/core#ConceptScheme.
         - IRI value only.
+        - rdf:type is repeatable.
     - rdf:Description/schema:additionalType
         - Literal value taken from the DataCite controlled list "resourceTypeGeneral" published in Appendix 1 of the [Datacite Schema 4.4](http://schema.datacite.org/meta/kernel-4.4/doc/DataCite-MetadataKernel_v4.4.pdf).
         - For a ConceptScheme, the value will be "Dataset."
@@ -135,17 +150,17 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - IRI value.
         - Describes format of the RDF/XML ConceptScheme.
         - Take value from W3C's ["Unique URIs for File Formats"](http://www.w3.org/ns/formats).
-        - Not repeatable.
+        - dct:format is not repeatable.
     - rdf:Description/dct:hasFormat/@resource
         - IRI value.
         - Describe all other formats in which the ConceptSceme is published.
             - At present, UW Libraries publishes all datasets as RDF/XML, JSON-LD, N-Triples, Turtle, and RDFa-in-HTML.
         - Take value from W3C's ["Unique URIs for File Formats"](http://www.w3.org/ns/formats).
-        - Repeatable.
+        - dct:hasFormat is repeatable.
     - rdf:Description/dct:license/@rdf:resource
         - IRI value.
         - Enter the IRI of the appropriate [Creative Commons license](https://creativecommons.org/licenses/).
-        - Not repeatable.
+        - dct:license is not repeatable.
     - rdf:Description/dct:description
         - Literal value.
         - Insert @xml:lang with appropriate value.
@@ -164,7 +179,7 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - IRI value.
         - Use when the IRI for a creator is known.
         - Anticipated value is the IRI for UW Libraries, http://viaf.org/viaf/139541794.
-        - Repeatable.
+        - dct:creator is repeatable.
     - rdf:Description/dct:alternative
         - Literal value.
         - Insert @xml:lang with appropriate value.
@@ -185,12 +200,12 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
     - rdf:Description/dct:contributor/@rdf:resource
         - IRI value.
         - Use when the IRI for a contributor is known.
-        - Repeatable.
+        - dct:contributor is repeatable.
     - rdf:Description/dct:source/@rdf:resource
         - IRI value.
         - Use when IRI for the source of the COnceptScheme is known.
             - If the source is known but the IRI of the source is knot known, OK to use dc:source with a literal value.
-        - Repeatable.
+        - dct:source is repeatable.
     - rdf:Description/skos:scopeNote
         - Literal value.
         - Use for a proper scope note.
