@@ -7,15 +7,15 @@ Create an RDF dataset or vocabulary.
 This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
 See [guidelines for creating and modeling new resources](guidelines) for further details on creating resources.
 
-### DataCite Requirementss
+### DataCite Requirements
 
 DataCite metadata will be generated based on the resource's RDF/XML file.
 Along with the [minimal descriptions outlined in the guidelines](guidelines#step-3-model-the-data), the following triples *must* be included in the original RDF/XML file:
 
 ## 2. Create and Insert DOI in RDF/XML
-Once the draft DOI has been created in DataCite, insert the DOI as appropriate in the RDF/XML and DataCite metadata XML files.
+Once the draft DOI has been created in DataCite, insert the DOI as appropriate in the RDF/XML file.
 
-## 3. Generate and upload DataCite metadata, create DOI
+## 3. Generate and upload DataCite metadata
 
 To generate the DataCite metadata - run the following instructions in command line from the top-level UWLSWD folder.
 
@@ -26,11 +26,11 @@ If this occurs, update the RDF/XML as necessary and run the script again.
 
 ## 5. Run main.py to serialize data
 
-[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and XHTML + RDFa serializations of the data.
+[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
 
 ### Running the script
-&#x1F6A7;&#x1F6A7;&#x1F6A7;
-Run main.py from the UWLSWD top-level folder
+**Run main.py from the UWLSWD top-level folder**
+
 ```
 $ python3 py/main.py
 ```
@@ -50,7 +50,7 @@ For dependencies and more details on running the script, see [UWLSWD Serializati
 
 ## 4. Upload to GitHub
 
-Upload the RDF/XML, Turtle, N-Triple, and XHTML + RDFa files to GitHub.
+Upload the RDF/XML, Turtle, N-Triple, and HTML + RDFa files to GitHub.
 Push the updated DataCite metadata file to GitHub.
 
 For naming and storage guidelines, see [naming conventions](naming-conventions).
