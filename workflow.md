@@ -5,6 +5,7 @@
 
 Create an RDF dataset or vocabulary.
 This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
+
 See [guidelines for creating and modeling new resources](guidelines) and specifically [minimal required descriptions](https://github.com/uwlib-cams/uwlswd/wiki/guidelines#step-3-model-the-data) for further details on creating resources.
 
 ## 2. Create and Insert DOI in RDF/XML
