@@ -20,6 +20,8 @@ To generate the DataCite metadata - run the following instructions in command li
 If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
 If this occurs, update the RDF/XML as necessary and run the script again.
 
+The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI. 
+
 ## 5. Run main.py to serialize data
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
