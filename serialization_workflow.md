@@ -52,7 +52,9 @@ This script:
 
 ## HTML + RDFa stylesheets
 *NOTE: there are currently two workflows that use seperate XSL sheets*
+
 *for old resources - rdf2htmlrdfa-dc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
+
 *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl uses rdf2schemaorg.xsl*
 
 XSLT stylesheets are used to generate the HTML + RDFa serialization from RDF/XML.
