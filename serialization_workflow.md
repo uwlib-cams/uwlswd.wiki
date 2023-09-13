@@ -53,7 +53,7 @@ This script:
 ## HTML + RDFa stylesheets
 *NOTE: there are currently two workflows that use seperate XSL sheets*
 
-*for old resources - rdf2htmlrdfa-dc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
+*for old resources - rdf2htmlrdfa-plusdc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
 
 *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl uses rdf2schemaorg.xsl*
 
@@ -75,4 +75,4 @@ main.py includes an option to run `fancify_HTML()` once the HTML+RDFa has been g
 This function uses the lxml.etree library to parse the HTML file and adjust the formatting and content.
 It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triple, and JSON-LD formats within the page, with download links beside each visualization.
 
-Using `fancify_HTML()` is completely optional. 
+Using `fancify_HTML()` is completely optional.
