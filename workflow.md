@@ -3,43 +3,48 @@
 
 ## 1. Create Dataset
 
-Create a RDF dataset or vocabulary.
-This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable XHTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
+Create an RDF dataset or vocabulary.
+This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
 See [guidelines for creating and modeling new resources](guidelines) for further details on creating resources.
 
-### DataCite Requirements
+### DataCite Requirementss
 
 DataCite metadata will be generated based on the resource's RDF/XML file.
 Along with the [minimal descriptions outlined in the guidelines](guidelines#step-3-model-the-data), the following triples *must* be included in the original RDF/XML file:
 
-## 2. Generate and upload DataCite metadata, create DOI
-
-The DataCite metadata should be uploaded to [uwlswd/DataCite](https://github.com/uwlib-cams/uwlswd/tree/main/DataCite).
-
-## 3. Insert DOI in RDF/XML and DataCite metadata XML
-
+## 2. Create and Insert DOI in RDF/XML
 Once the draft DOI has been created in DataCite, insert the DOI as appropriate in the RDF/XML and DataCite metadata XML files.
+
+## 3. Generate and upload DataCite metadata, create DOI
+
+To generate the DataCite metadata - run the following instructions in command line from the top-level UWLSWD folder.
+
+`java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+
+If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
+If this occurs, update the RDF/XML as necessary and run the script again.
 
 ## 5. Run main.py to serialize data
 
-[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and XHTML + RDFa serializations of the data.
+[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and XHTML + RDFa serializations of the data.
 
 ### Running the script
 &#x1F6A7;&#x1F6A7;&#x1F6A7;
-Run main.py from the uwlswd top-level folder
+Run main.py from the UWLSWD top-level folder
 ```
 $ python3 py/main.py
 ```
 
 The script requires a few inputs from the user when run:
 
-First you must confirm that the terminal is open in the uwlswd top-level directory.
+First you must confirm that the terminal is open in the UWLSWD top-level directory.
 
 Once this is confirmed, you will be prompted to enter:
 
-1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/cpayn/saxon11`)
+1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/{username}/saxon11`)
 2. The Saxon HE version number
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
+4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
 
 For dependencies and more details on running the script, see [UWLSWD Serialization](serialization_workflow).
 
