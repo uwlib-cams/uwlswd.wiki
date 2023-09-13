@@ -60,12 +60,7 @@ This script:
 XSLT stylesheets are used to generate the HTML + RDFa serialization from RDF/XML.
 
 ### [rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl)
-This script:
-1. Gathers all necessary variables by:
-    - parsing the relative file path of the dataset from the input file to produce links in the HTML+RDFa output
-    - identifying the dataset or vocabulary's DOI and using it to find the DataCite metadata file located in uwlswd/DataCite
-    - Storing the dataset or vocabulary's version from the RDF/XML
-2. Generates the HTML+RDFa file using this information, including:
+This script generates the HTML+RDFa file, including:
     - adds the title and description of the dataset or vocabulary at the top of the HTML page
     - calls the rdf2schemaorg template from [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) which generates schema.org metadata from the RDF/XML file
     - adds the dct:hasFormat triple containing the link to the RDF/XML file as a node within the input file's data
