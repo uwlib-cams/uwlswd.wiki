@@ -153,9 +153,9 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - dct:format is not repeatable.
     - rdf:Description/dct:hasFormat/@resource
         - IRI value.
-        - Describe all other formats in which the ConceptSceme is published.
-            - At present, UW Libraries publishes all datasets as RDF/XML, JSON-LD, N-Triples, Turtle, and RDFa-in-HTML.
-        - Take value from W3C's ["Unique URIs for File Formats"](http://www.w3.org/ns/formats).
+        - Provide the IRIs of all other formats in which the ConceptSceme is published.
+            - At present, UW Libraries publishes all ConceptSchemes as RDF/XML, JSON-LD, N-Triples, Turtle, and RDFa-in-HTML.
+        - Use the Github pages url for the additional formats of the ConceptScheme.
         - dct:hasFormat is repeatable.
     - rdf:Description/dct:license/@rdf:resource
         - IRI value.
