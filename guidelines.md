@@ -96,6 +96,11 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Insert @xml:lang with appropriate value.
         - All concepts must have a definition.
         - Not repeatable.
+- The following elements are recommended:
+    - rdf:Description/skos:scopeNote
+        - Literal value.
+        - Use for a proper scope note.
+        - Repeatable.
 
 ### 4. Minimal description of a concept scheme
 - The following elements are required:
@@ -206,10 +211,6 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Use when IRI for the source of the COnceptScheme is known.
             - If the source is known but the IRI of the source is knot known, OK to use dc:source with a literal value.
         - dct:source is repeatable.
-    - rdf:Description/skos:scopeNote
-        - Literal value.
-        - Use for a proper scope note.
-        - Repeatable.
     - rdf:Description/dct:provenance
         - IRI value.
         - Use when a provenance statement is appropriate.
