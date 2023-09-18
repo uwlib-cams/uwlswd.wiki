@@ -20,9 +20,15 @@ To generate the DataCite metadata - run the following instructions in command li
 If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
 If this occurs, update the RDF/XML as necessary and run the script again.
 
-The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI. 
+The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI.
 
 ## 5. Run main.py to serialize data
+*NOTE: there are currently two workflows that use seperate XSL sheets*
+
+- *for old resources - rdf2htmlrdfa-plusdc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
+   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa.xsl"`
+- *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl uses rdf2schemaorg.xsl*
+   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa-plusdc.xsl"`
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
 
