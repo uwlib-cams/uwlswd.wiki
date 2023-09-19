@@ -33,7 +33,7 @@ Directory names should adhere to these conventions:
 
 **Examples**  
 | repository | path to directory from repository root directory | contents |
-|---|---|
+|---|---|---|
 | uwlswd_vocabs | linked_data_platforms/ | linked_data_platforms.html<br/>linked_data_platforms.jsonld<br/>linked_data_platforms.nt<br/>linked_data_platforms.rdf<br/>linked_data_platforms.ttl |
 | uwlswd_vocabs | childrens_literature_categories | linked_data_vocabularies_childrens_literature_categories.html<br/>linked_data_vocabularies_childrens_literature_categories.jsonld<br/>linked_data_vocabularies_childrens_literature_categories.nt<br/>linked_data_vocabularies_childrens_literature_categories.rdf<br/>linked_data_vocabularies_childrens_literature_categories.ttl |
 | uwlswd_vocabs_marc_006_008 | 008/books_biography/ | books_biography.html<br/>books_biography.jsonld<br/>books_biography.nt<br/>books_biography.rdf<br/>books_biography.ttl |
