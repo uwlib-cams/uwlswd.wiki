@@ -1,7 +1,7 @@
 # Naming conventions
 **🚧 DRAFT GUIDANCE 🚧** 
 
-## GitHub repository names
+## GitHub repositories
 Assign repository names as follows:  
 
 `uwlswd_` + `[brief descriptive term or phrase; words separated by underscores]`
@@ -13,8 +13,16 @@ Assign repository names as follows:
 | uwlswd_ngl | 10.6069/uwlib.55.d.5 | Newspaper Genre List |
 | uwlswd_datasets| 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
 
+## Folders
 
-## File names
+
+### Examples
+| | |
+|---|---|
+| ... | ... |
+
+
+## Files
 *For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames. Create filenames as follows:
 - LOWERCASE: all letters
 - STRIP: apostrophe/single quote [`'`], double quote [`"`], colon [`:`], semicolon [`;`]
@@ -28,9 +36,12 @@ Assign repository names as follows:
 | The Smiths' Adventure | the_smiths_adventure.rdf |
 | UW Libraries: Archaeological Relics | uw_libraries_archaeological_relics.ttl |
 
-### File extensions
+## File extensions
 - Use file extension `.jsonld` for JSON-LD files
 - Use file extension `.rdf` for RDF/XML files
+
+### Examples
+...
 
 ## DOI metadata file\* names
 Use portion of the DOI following `10.6069/` as file name. 
