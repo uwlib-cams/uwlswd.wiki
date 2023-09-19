@@ -9,26 +9,43 @@ Assign repository names as follows:
 **Examples**  
 | repository name | DOI(s) | description |
 |---|---|---|
-| uwlswd_vocabs | 10.6069/uwlib.55.b.1, 10.6069/uwlib.55.b.2, 10.6069/uwlib.55.b.3, 10.6069/uwlib.55.d.2, 10.6069/uwlib.55.d.4 | Linked Data Platform Vocabulary, RDF Vocabulary for Linked Data Processes, Linked Data Vocabularies: Children's Literature Categories, Linked Data Platforms, University of Washington Libraries RDA Application Profile Extension |
+| uwlswd_vocabs | 10.6069/uwlib.55.b.1<br/>10.6069/uwlib.55.b.2<br/>10.6069/uwlib.55.b.3<br/>10.6069/uwlib.55.d.2<br/>10.6069/uwlib.55.d.4 | Linked Data Platform Vocabulary<br/>RDF Vocabulary for Linked Data Processes<br/>Linked Data Vocabularies: Children's Literature Categories<br/>Linked Data Platforms<br/>University of Washington Libraries RDA Application Profile Extension |
 | uwlswd_ngl | 10.6069/uwlib.55.d.5 | Newspaper Genre List |
-| uwlswd_datasets| 10.6069/uwlib.55.a, 10.6069/uwlib.55.a.3.1, 10.6069/uwlib.55.a.3.2, 10.6069/uwlib.55.a.3.3, 10.6069/uwlib.55.a.3.4, 10.6069/uwlib.55.a.3.5, 10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data', Instances of the SourceResource Class, Instances of the Aggregation Class, Instances of the WebResource Class, Instances of the Collection Class, Instances of the RightsStatement Class, Instances of the Agent Class |
+| uwlswd_datasets| 10.6069/uwlib.55.a<br/>10.6069/uwlib.55.a.3.1<br/>10.6069/uwlib.55.a.3.2<br/>10.6069/uwlib.55.a.3.3<br/>10.6069/uwlib.55.a.3.4<br/>10.6069/uwlib.55.a.3.5<br/>10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data'<br/>Instances of the SourceResource Class<br/>Instances of the Aggregation Class<br/>Instances of the WebResource Class<br/>Instances of the Collection Class<br/>Instances of the RightsStatement Class<br/>Instances of the Agent Class |
 
 ## Directories
-Repositories may be divided into multiple folders (directories) at the top level for 
+UWLSWD repositories may be divided into directories (or directories with subdirectories, etc.) for the purpose of grouping the multiple serializations (HTML+RDFa, Turtle, RDF/XML, JSON-LD, etc.) for each UWLSWD resource. At the lowest level of this organizational structure are directories containing multiple files with the same file name and different file extensions, for example:
+```
+sandwich_ontology/
+    sandwich_ontology.html
+    sandwich_ontology.jsonld
+    sandwich_ontology.nt
+    sandwich_ontology.rdf
+    sandwich_ontology.ttl
+```
+
+Name directories in a way which allows for identification of the resource serializations it contains. If desired, the [file-naming conventions below](#files) may be used to create directory names which mirror filenames (minus the file extension). If desired, a more brief directory name which still allows easy identification of the resource may be used.
+
+Directory names should adhere to these conventions:
+- LOWERCASE: all letters
+- USE: underscore [`_`] in place of internal whitespace
+- USE: only numbers and letters
 
 **Examples**  
-| path to directory from repo root directory | contents |
+| repository | path to directory from repository root directory | contents |
 |---|---|
-| linked_data_platforms | linked_data_platforms.rdf <br/> linked_data_platforms.ttl |
-
+| uwlswd_vocabs | linked_data_platforms/ | linked_data_platforms.html<br/>linked_data_platforms.jsonld<br/>linked_data_platforms.nt<br/>linked_data_platforms.rdf<br/>linked_data_platforms.ttl |
+| uwlswd_vocabs | childrens_literature_categories | linked_data_vocabularies_childrens_literature_categories.html<br/>linked_data_vocabularies_childrens_literature_categories.jsonld<br/>linked_data_vocabularies_childrens_literature_categories.nt<br/>linked_data_vocabularies_childrens_literature_categories.rdf<br/>linked_data_vocabularies_childrens_literature_categories.ttl |
+| uwlswd_vocabs_marc_006_008 | 008/books_biography/ | books_biography.html<br/>books_biography.jsonld<br/>books_biography.nt<br/>books_biography.rdf<br/>books_biography.ttl |
 
 ## Files
-*For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames. Create filenames as follows:
+*For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames. 
+
+Create filenames as follows:
 - LOWERCASE: all letters
 - STRIP: apostrophe/single quote [`'`], double quote [`"`], colon [`:`], semicolon [`;`]
 - NORMALIZE whitespace, STRIP leading or trailing whitespace
 - REPLACE: internal whitespace with underscore [`_`]
-
 
 **Examples**  
 | `dct:title` | file name |
@@ -41,7 +58,9 @@ Repositories may be divided into multiple folders (directories) at the top level
 - Use file extension `.rdf` for RDF/XML files
 
 **Examples**  
-...
+```
+
+```
 
 ## DOI metadata file\* names
 Use portion of the DOI following `10.6069/` as file name. 
