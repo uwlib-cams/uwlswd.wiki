@@ -28,7 +28,7 @@ Name directories in a way which allows for identification of the resource serial
 
 Directory names should adhere to these conventions:
 - LOWERCASE: all letters
-- USE: underscore [`_`] in place of internal whitespace
+- USE: underscore (`_`) in place of internal whitespace
 - USE: only numbers and letters
 
 **Examples**  
@@ -43,9 +43,9 @@ Directory names should adhere to these conventions:
 
 Create filenames as follows:
 - LOWERCASE: all letters
-- STRIP: apostrophe/single quote [`'`], double quote [`"`], colon [`:`], semicolon [`;`]
+- STRIP: apostrophe/single quote (`'`), double quote (`"`), colon (`:`), semicolon (`;`)
 - NORMALIZE whitespace, STRIP leading or trailing whitespace
-- REPLACE: internal whitespace with underscore [`_`]
+- REPLACE: internal whitespace with underscore (`_`)
 
 **Examples**  
 | `dct:title` | file name |
