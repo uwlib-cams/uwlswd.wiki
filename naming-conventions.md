@@ -11,7 +11,7 @@ Assign repository names as follows:
 |---|---|---|
 | uwlswd_vocabs | 10.6069/uwlib.55.b.1<br/>10.6069/uwlib.55.b.2<br/>10.6069/uwlib.55.b.3<br/>10.6069/uwlib.55.d.2<br/>10.6069/uwlib.55.d.4 | Linked Data Platform Vocabulary<br/>RDF Vocabulary for Linked Data Processes<br/>Linked Data Vocabularies: Children's Literature Categories<br/>Linked Data Platforms<br/>University of Washington Libraries RDA Application Profile Extension |
 | uwlswd_ngl | 10.6069/uwlib.55.d.5 | Newspaper Genre List |
-| uwlswd_datasets| 10.6069/uwlib.55.a<br/>10.6069/uwlib.55.a.3.1<br/>10.6069/uwlib.55.a.3.2<br/>10.6069/uwlib.55.a.3.3<br/>10.6069/uwlib.55.a.3.4<br/>10.6069/uwlib.55.a.3.5<br/>10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data'<br/>Instances of the SourceResource Class<br/>Instances of the Aggregation Class<br/>Instances of the WebResource Class<br/>Instances of the Collection Class<br/>Instances of the RightsStatement Class<br/>Instances of the Agent Class |
+| uwlswd_datasets| 10.6069/uwlib.55.a<br/><br/>10.6069/uwlib.55.a.3.1<br/>10.6069/uwlib.55.a.3.2<br/>10.6069/uwlib.55.a.3.3<br/>10.6069/uwlib.55.a.3.4<br/>10.6069/uwlib.55.a.3.5<br/>10.6069/uwlib.55.A.3.6 | VoID Description of the dataset 'University of Washington Libraries' Semantic Web Data'<br/>Instances of the SourceResource Class<br/>Instances of the Aggregation Class<br/>Instances of the WebResource Class<br/>Instances of the Collection Class<br/>Instances of the RightsStatement Class<br/>Instances of the Agent Class |
 
 ## Directories
 UWLSWD repositories may be divided into directories (or directories with subdirectories, etc.) for the purpose of grouping the multiple serializations (HTML+RDFa, Turtle, RDF/XML, JSON-LD, etc.) for each UWLSWD resource. At the lowest level of this organizational structure are directories containing multiple files with the same file name and different file extensions, for example:
@@ -56,10 +56,15 @@ Create filenames as follows:
 ## File extensions
 - Use file extension `.jsonld` for JSON-LD files
 - Use file extension `.rdf` for RDF/XML files
+- Use file extension `.html` for HTML + RDFa files
 
 **Examples**  
 ```
-
+instances_of_the_agent_class.html
+instances_of_the_provenance_statement_class.jsonld
+instances_of_the_rightsstatement_class.nt
+instances_of_the_source_resource_class.rdf
+instances_of_the_webresource_class.ttl
 ```
 
 ## DOI metadata file\* names
