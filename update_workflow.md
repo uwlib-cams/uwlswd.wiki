@@ -11,17 +11,17 @@ If the serialization workflow is being used to update or move a resource, the fo
 
 `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 
-If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
-If this occurs, update the RDF/XML as necessary and run the script again.
+  If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
+  If this occurs, update the RDF/XML as necessary and run the script again.
 
-The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI.
+  The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI.
 
 - If the RDF/XML is an older resource and does not meet current minimal requirements, changes to DataCite metadata must be made manually.
 
-This may include:
-  - removing the version from DataCite metadata
-  - updating formats/format to 'text/html'
-  - Ensuring title and description values match the RDF/XML dct:title and dct:description values
+  This may include:
+    - removing the version from DataCite metadata
+    - updating formats/format to 'text/html'
+    - Ensuring title and description values match the RDF/XML dct:title and dct:description values
 
 ## 5. Run main.py to serialize data
 *NOTE: there are currently two workflows that use seperate XSL sheets*
