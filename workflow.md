@@ -1,7 +1,7 @@
 # Steps for Creating New UWLSWD Resources
 :file_folder::collision::hammer: UNDER CONSTRUCTION
 
-## 1. Create Dataset
+## 1. Create Resource
 
 Create an RDF dataset or vocabulary.
 This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.

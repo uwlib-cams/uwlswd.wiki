@@ -2,26 +2,28 @@
 :page_facing_up::pencil2: DRAFT
 
 ## Dependencies
+*note for installation - Python 3 may use pip3 instead of pip*
 - [Python](https://www.python.org/downloads/) for Windows or WSL (recommend v3.8 or above)
-- [RDFLib](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
-  - `$ pip3 install rdflib`
 - [`lxml.etree`](https://lxml.de/installation.html#installation)
-  - `$ pip3 install lxml`
+- `$ pip install lxml`
+- [RDFLib](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
+- `$ pip install rdflib`
 - Java
-  - `$ sudo apt install openjdk-11-jre-headless`
+  - Windows: [download Java](https://www.java.com/en/download/) and ensure PATH is set up correctly
+  - WSL: `$ sudo apt install openjdk-11-jre-headless`
 - [Saxon](https://urldefense.com/v3/__https://sourceforge.net/projects/saxon/files/__;!!K-Hz7m0Vt54!hNV4NO-ubtIv9Td5e7MCCwuY_LqHZ0BbYe_KJHUm4MPNqhiBPM0ZUvLd3UeDvx_ExGbxWaARvi9yOd4$)
-  - For further documentation: [Getting started with SaxonJ](https://www.saxonica.com/html/documentation11/about/gettingstarted/gettingstartedjava.html)
-  - `Saxon-HE` > `11` > `Java` > `SaxonHE11.5J.zip`
-    - _Note: choose the highest version number of Saxon. SaxonJ-HE 11.5 was the highest version at time of writing._
-  - Create `saxon11` folder in Windows or WSL and extract `SaxonHE11.5J.zip` to folder
-    - Take note of the full directory path to this `saxon11` folder
-  - Test: `$ java -cp {path_to_directory}/saxon11/saxon-he-{version_number}.jar net.sf.saxon.Query -t -qs:"current-date()"` and confirm output as follows:
+- For further documentation: [Getting started with SaxonJ](https://www.saxonica.com/html/documentation11/about/gettingstarted/gettingstartedjava.html)
+- `Saxon-HE` > `11` > `Java` > `SaxonHE11.5J.zip`
+  - _Note: choose the highest version number of Saxon. SaxonJ-HE 11.5 was the highest version at time of writing._
+- Create `saxon11` folder in Windows or WSL and extract `SaxonHE11.5J.zip` to folder
+  - Take note of the full directory path to this `saxon11` folder
+- Test: `$ java -cp {path_to_directory}/saxon-he-{saxon_version}.jar net.sf.saxon.Query -t -qs:"current-date()"` and confirm output appears similar to the following:
 ```
-SaxonJ-HE 11.1 from Saxonica
-Java version 11.0.16
+SaxonJ-HE 11.5 from Saxonica
+Java version 11.0.20.1
 Analyzing query from {current-date()}
-Analysis time: 201.4221 milliseconds
-<?xml version="1.0" encoding="UTF-8"?>2022-09-13-07:00Execution time: 31.4952ms
+Analysis time: 378.7204 milliseconds
+<?xml version="1.0" encoding="UTF-8"?>2023-09-20-07:00Execution time: 64.2685ms
 Memory used: 11Mb
 ```
 
