@@ -1,5 +1,5 @@
 # Naming conventions
-**🚧 DRAFT GUIDANCE 🚧** 
+**🚧 DRAFT GUIDANCE 🚧**
 
 ## GitHub repositories
 Assign repository names as follows:  
@@ -39,7 +39,7 @@ Directory names should adhere to these conventions:
 | uwlswd_vocabs_marc_006_008 | 008/books_biography/ | books_biography.html<br/>books_biography.jsonld<br/>books_biography.nt<br/>books_biography.rdf<br/>books_biography.ttl |
 
 ## Files
-*For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames. 
+*For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames.
 
 Create filenames as follows:
 - LOWERCASE: all letters
@@ -68,7 +68,7 @@ instances_of_the_webresource_class.ttl
 ```
 
 ## DOI metadata file\* names
-Use portion of the DOI following `10.6069/` as file name. 
+Use portion of the DOI following `10.6069/` as file name.
 
 \*XML DOI metadata conforms to the [DataCite Metadata Schema](http://schema.datacite.org/meta/kernel-4/) (version 4.4 at time of writing). Metadata instances stored in [uwlswd/DataCite](https://github.com/uwlib-cams/uwlswd/tree/main/DataCite) duplicate metadata submitted to DataCite.
 
@@ -79,4 +79,4 @@ Use portion of the DOI following `10.6069/` as file name.
 | Linked Data Platform Vocabulary | 10.6069/UWLIB.55.B.1 | uwlib.55.b.1.xml |
 | Instances of the ProvenanceStatement Class | 10.6069/uwlswd.2e2b-y833 | uwlswd.2e2b-y833 |
 
-\*\**Check for file-name errors when exporting / downloading XML files from DataCite!* See [notes](notes#datacite-file-name-errors)
+\*\**Check for file-name errors when exporting / downloading XML files from DataCite!* See [notes](08_notes#datacite-file-name-errors)

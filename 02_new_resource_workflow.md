@@ -1,19 +1,31 @@
 # Steps for Creating New UWLSWD Resources
 :file_folder::collision::hammer: UNDER CONSTRUCTION
 
+## 0. Setting up local repositories for running scripts
+You'll need to clone the uwlswd repository, along with the repository containing the RDF/XML file(s) that will be processed.
+The RDF/XML file(s) can be in subfolders within the repository, but the repository folder and the UWLSWD repository folder should be stored at the same location in your file system. That is, they must both be placed in the same folder, at the same level in the file-system hierarchy:
+```
+[containing folder]
+  | ...
+  | --- [resource repository]
+  | --- [uwlswd repository]
+  | ...
+```
+This allows the serialization script to generate the correct GitHub pages URIs for the resource, see [workflow details](04_workflow_details) for more information on this process. 
+
 ## 1. Create Resource
 
 Create an RDF dataset or vocabulary.
 This RDF/XML file will be used to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
 
-See [guidelines for creating and modeling new resources](guidelines) and specifically [minimal required descriptions](https://github.com/uwlib-cams/uwlswd/wiki/guidelines#step-3-model-the-data) for further details on creating resources.
+See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources.
 
 ## 2. Create and Insert DOI in RDF/XML
 Once the draft DOI has been created in DataCite, insert the DOI as appropriate in the RDF/XML file.
 
 ## 3. Generate and upload DataCite metadata
 
-To generate the DataCite metadata - run the following instructions in command line from the top-level UWLSWD folder.
+To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder.
 
 `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 
@@ -50,13 +62,13 @@ Once this is confirmed, you will be prompted to enter:
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
 4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
 
-For dependencies and more details on running the script, see [UWLSWD Serialization](serialization_workflow).
+For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ## 4. Upload to GitHub
 
 Upload the RDF/XML, Turtle, N-Triple, and HTML + RDFa files to GitHub.
 Push the updated DataCite metadata file to GitHub.
 
-For naming and storage guidelines, see [naming conventions](naming-conventions).
+For naming and storage guidelines, see [naming conventions](06_naming_conventions).
 
 ## 5. Complete the DOI on DataCite and ensure everything dereferences

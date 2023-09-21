@@ -1,6 +1,14 @@
 # UWLSWD Serialization
 :page_facing_up::pencil2: DRAFT
 
+The UWLSWD serialization workflow takes a resource in RDF/XML and:
+
+- formats the RDF/XML file using Python's RDFLib library
+- generates Turtle, N-Triple, and JSON-LD serializations of the resource
+- generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
+- ensures each serialization (including the original RDF/XML) has the correct dct:hasFormat triples
+- optionally, adds representations of each serialization as tabs on the HTML page
+
 ## Dependencies
 *note for installation - Python 3 may use pip3 instead of pip*
 - [Python](https://www.python.org/downloads/) for Windows or WSL (recommend v3.8 or above)
@@ -26,6 +34,9 @@ Analysis time: 378.7204 milliseconds
 <?xml version="1.0" encoding="UTF-8"?>2023-09-20-07:00Execution time: 64.2685ms
 Memory used: 11Mb
 ```
+## Finding the resource DOI
+
+## Generating GitHub Pages URIs
 
 ## [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py)
 This script requires the following inputs from the user at the start of running:

@@ -1,6 +1,19 @@
 # Updating or Moving UWLSWD Resources
 :file_folder::collision::hammer: UNDER CONSTRUCTION
 
+## 0. Setting up local repositories for running scripts
+You'll need to clone the uwlswd repository, along with the repository containing the RDF/XML file(s) that will be processed.
+The RDF/XML file(s) can be in subfolders within the repository, but the repository folder and the UWLSWD repository folder should be stored at the same location in your file system. That is, they must both be placed in the same folder, at the same level in the file-system hierarchy:
+```
+[containing folder]
+  | ...
+  | --- [resource repository]
+  | --- [uwlswd repository]
+  | ...
+```
+This allows the serialization script to generate the correct GitHub pages URIs for the resource, see [workflow details](04_workflow_details) for more information on this process.
+
+
 ## 1. Preprocessing
 If the serialization workflow is being used to update or move a resource, the following steps may need to be completed before running main.py:
 1. Increment the schema:version number in the RDF/XML - [see details on versioning LINK TO BE ADDED](link here)
@@ -53,13 +66,13 @@ Once this is confirmed, you will be prompted to enter:
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
 4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
 
-For dependencies and more details on running the script, see [UWLSWD Serialization](serialization_workflow).
+For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ## 4. Upload to GitHub
 
 Upload the RDF/XML, Turtle, N-Triple, and HTML + RDFa files to GitHub.
 Push the updated DataCite metadata file to GitHub.
 
-For naming and storage guidelines, see [naming conventions](naming-conventions).
+For naming and storage guidelines, see [naming conventions](06_naming_conventions).
 
 ## 5. Update the DOI on DataCite and ensure everything dereferences
