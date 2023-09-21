@@ -62,4 +62,4 @@ Push the updated DataCite metadata file to GitHub.
 
 For naming and storage guidelines, see [naming conventions](naming-conventions).
 
-## 5. Complete the DOI on DataCite and ensure everything dereferences
+## 5. Update the DOI on DataCite and ensure everything dereferences
