@@ -2,7 +2,7 @@
 :file_folder::collision::hammer: UNDER CONSTRUCTION
 
 ## 0. Setting up local repositories for running scripts
-You'll need to clone the uwlswd repository, along with the repository containing the RDF/XML file(s) that will be processed.
+You'll need to clone the UWLSWD repository, along with the repository containing the RDF/XML file(s) that will be processed.
 The RDF/XML file(s) can be in subfolders within the repository, but the repository folder and the UWLSWD repository folder should be stored at the same location in your file system. That is, they must both be placed in the same folder, at the same level in the file-system hierarchy:
 ```
 [containing folder]
@@ -11,7 +11,7 @@ The RDF/XML file(s) can be in subfolders within the repository, but the reposito
   | --- [uwlswd repository]
   | ...
 ```
-This allows the serialization script to generate the correct GitHub pages URIs for the resource, see [workflow details](04_workflow_details) for more information on this process. 
+This allows the serialization script to generate the correct GitHub pages URIs for the resource, see [workflow details](04_workflow_details) for more information on this process.
 
 ## 1. Create Resource
 
@@ -43,8 +43,12 @@ The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named
    - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa.xsl"`
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
+For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ### Running the script
+In main.py, ensure that the `rdf2rdfa_stylsheet` variable is set to the correct value as described above.
+
+*Running scripts with certain Python versions may require* `python` *in place of* `python3` *for some systems*  
 **Run main.py from the UWLSWD top-level folder**
 
 ```
@@ -61,8 +65,6 @@ Once this is confirmed, you will be prompted to enter:
 2. The Saxon HE version number
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
 4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
-
-For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ## 4. Upload to GitHub
 
