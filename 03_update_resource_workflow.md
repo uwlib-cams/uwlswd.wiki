@@ -52,6 +52,7 @@ For dependencies and more details on running the script, see [UWLSWD Serializati
 In main.py, ensure that the `rdf2rdfa_stylsheet` variable is set to the correct value as described above.
 
 **Run main.py from the UWLSWD top-level folder**
+
 *Running scripts with certain Python versions may require* `python` *in place of* `python3` *for some systems*  
 
 ```
