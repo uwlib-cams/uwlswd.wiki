@@ -45,6 +45,7 @@ This may include:
    - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa.xsl"`
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
+
 For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ### Running the script
