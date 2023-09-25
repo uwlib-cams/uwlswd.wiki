@@ -3,7 +3,7 @@
 
 The UWLSWD serialization workflow takes a resource in RDF/XML and:
 
-- formats the RDF/XML file using Python's RDFLib library
+- formats the RDF/XML file using Python's [RDFLib library](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
 - generates Turtle, N-Triple, and JSON-LD serializations of the resource
 - generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
 - ensures each serialization (including the original RDF/XML) has the correct dct:hasFormat triples

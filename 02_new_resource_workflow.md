@@ -35,12 +35,6 @@ If this occurs, update the RDF/XML as necessary and run the script again.
 The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named for the last segment of the resource DOI.
 
 ## 5. Run main.py to serialize data
-*NOTE: there are currently two workflows that use seperate XSL sheets*
-
-- *for old resources - rdf2htmlrdfa-plusdc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
-   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa-plusdc.xsl"`
-- *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl uses rdf2schemaorg.xsl*
-   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa.xsl"`
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
 
@@ -66,7 +60,10 @@ Once this is confirmed, you will be prompted to enter:
 1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/{username}/saxon11`)
 2. The Saxon HE version number
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
-4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
+4. How to generate Schema.org metadata.
+    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call `rdf2htmlrdfa.xsl` which uses `rdf2schemaorg.xsl`.
+    - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in UWLSWD/DataCite.
+5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
 
 ## 4. Upload to GitHub
 
