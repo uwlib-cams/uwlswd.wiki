@@ -56,16 +56,48 @@ $ python3 py/main.py
 The script requires a few inputs from the user when run:
 
 First you must confirm that the terminal is open in the UWLSWD top-level directory.
+  ```
+   Please confirm:
+   1) Terminal is open in the uwlswd top-level directory
+   2) You have the full directory path to where the Saxon processor .jar file is located ready
+   OK to proceed? (Yes or No):
+  >
+  ```
 
 Once this is confirmed, you will be prompted to enter:
 
 1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/{username}/saxon11`)
+  ```
+   Enter the full directory path to where your Saxon HE .jar file is stored
+   For example: ~/saxon, c:/Users/cpayn/saxon11, etc.
+   >
+   ```
 2. The Saxon HE version number
+  ```
+   Enter your Saxon HE version number (this will be in the .jar file name)
+   For example: '11.1', '11.4', etc.
+   >
+   ```
 3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
+  ```
+   Enter the path of the folder or file relative to the working directory.
+     The file must have the extenstion ".rdf",
+     if entering the path of a folder, each '.rdf' file within the directory will be serialized
+     For example: ../uwlswd_vocabs or ../uwlswd_vocabs/linked_data_platforms.rdf
+     >
+  ```
 4. How to generate Schema.org metadata.
-    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call `rdf2htmlrdfa.xsl` which uses `rdf2schemaorg.xsl`.
-    - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in UWLSWD/DataCite.
+  ```
+   Generate schema.org data from rdf/xml?
+   If no, schema.org data will be generated using the DataCite metadata file located in UWLSWD/DataCite.
+       (yes/no) >
+   ```
+   - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call `rdf2htmlrdfa.xsl` which uses `rdf2schemaorg.xsl`.
+   - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in UWLSWD/DataCite.
 5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
+  ```
+   Generate fancier HTML pages? (yes/no) >
+  ```
 
 ## 4. Upload to GitHub
 
