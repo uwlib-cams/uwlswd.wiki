@@ -41,9 +41,33 @@ Memory used: 11Mb
 ## [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py)
 This script requires the following inputs from the user at the start of running:
 1. Confirmation that the script is being run from the top-level of the UWLSWD directory
-2. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/{username}/saxon11`)
+  `Please confirm:
+   1) Terminal is open in the uwlswd top-level directory
+   2) You have the full directory path to where the Saxon processor .jar file is located ready
+   OK to proceed? (Yes or No):
+  > `
+2. The full directory path to where the Saxon HE .jar file is stored
+  `Enter the full directory path to where your Saxon HE .jar file is stored
+   For example: ~/saxon, c:/Users/cpayn/saxon11, etc.
+   > `
 3. The Saxon HE version number
+  `Enter your Saxon HE version number (this will be in the .jar file name)
+   For example: '11.1', '11.4', etc.
+   > `
 4. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
+   `Enter the path of the folder or file relative to the working directory.
+      The file must have the extenstion ".rdf",
+      if entering the path of a folder, each '.rdf' file within the directory will be serialized
+      For example: ../uwlswd_vocabs or ../uwlswd_vocabs/linked_data_platforms.rdf
+      > `
+4. How to generate Schema.org metadata.
+   `Generate schema.org data from rdf/xml?
+    If no, schema.org data will be generated using the DataCite metadata file located in UWLSWD/DataCite.
+        (yes/no) > `
+    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call `rdf2htmlrdfa.xsl` which uses `rdf2schemaorg.xsl`.
+    - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data
+5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
+   `Generate fancier HTML pages? (yes/no) > `
 
 _main.py can process and serialize one RDF file, or be fed a directory that contains multiple RDF files. If it is the latter, the script will iterate through all RDF files within the directory (including those in folders contained within the directory) to format the RDF file, and to produce the Turtle, N-Triple, JSON-LD, and HTML+RDFa serializations, which will be stored in the same location as the input RDF file._
 
