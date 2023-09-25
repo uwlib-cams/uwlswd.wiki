@@ -41,7 +41,6 @@ The generated DataCite metadata file will be saved in UWLSWD/DataCite/ and named
 For dependencies and more details on running the script, see [UWLSWD Serialization](04_workflow_details).
 
 ### Running the script
-In main.py, ensure that the `rdf2rdfa_stylsheet` variable is set to the correct value as described above.
 
 **Run main.py from the UWLSWD top-level folder**
 
@@ -64,7 +63,7 @@ First you must confirm that the terminal is open in the UWLSWD top-level directo
 
 Once this is confirmed, you will be prompted to enter:
 
-1. The full directory path to where the Saxon HE .jar file is stored (e.g. `~/saxon11` or `C:/Users/{username}/saxon11`)
+1. The full directory path to where the Saxon HE .jar file is stored
   ```
    Enter the full directory path to where your Saxon HE .jar file is stored
    For example: ~/saxon, c:/Users/cpayn/saxon11, etc.
