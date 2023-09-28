@@ -5,5 +5,6 @@
 - [Details](04_workflow_details) of the UWLSWD Serialization Workflow
 - [UWLSWD IRIs](05_uwlswd_iris)
 - [Naming conventions](06_naming_conventions)
-- [Tools and Reference](07_tools_and_reference)
-- [Notes](08_notes)
+- [Versioning](07_versioning)
+- [Tools and Reference](08_tools_and_reference)
+- [Notes](09_notes)
