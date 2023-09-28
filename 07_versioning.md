@@ -4,8 +4,8 @@ UWLSWD top-level resources such as instances of skos:ConceptScheme and void:Data
 
 Version numbers are assigned based on the SchemaVer ‘schema versioning notion’ developed at [Snowplow](https://snowplow.io/). Additional information about SchemaVer versioning is available online:
 
-**[SchemaVer](https://docs.snowplow.io/docs/pipeline-components-and-applications/iglu/common-architecture/schemaver/)**
-**[Introducing SchemaVer for semantic versioning of schemas](https://snowplow.io/blog/introducing-schemaver-for-semantic-versioning-of-schemas/)**
+**[SchemaVer](https://docs.snowplow.io/docs/pipeline-components-and-applications/iglu/common-architecture/schemaver/)**  
+**[Introducing SchemaVer for semantic versioning of schemas](https://snowplow.io/blog/introducing-schemaver-for-semantic-versioning-of-schemas/)**  
 
 ## Assigning and interpreting UWLSWD version numbers
 
