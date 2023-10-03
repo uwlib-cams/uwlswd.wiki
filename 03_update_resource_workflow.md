@@ -36,7 +36,7 @@ This may include:
   - updating formats/format to 'text/html'
   - Ensuring title and description values match the RDF/XML dct:title and dct:description values
 
-## 5. Run main.py to serialize data
+## 3. Run main.py to serialize data
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in UWLSWD/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
 
