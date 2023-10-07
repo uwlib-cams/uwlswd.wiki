@@ -34,9 +34,6 @@ Analysis time: 378.7204 milliseconds
 <?xml version="1.0" encoding="UTF-8"?>2023-09-20-07:00Execution time: 64.2685ms
 Memory used: 11Mb
 ```
-## Finding the resource DOI
-
-## Generating GitHub Pages URIs
 
 ## [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py)
 This script requires the following inputs from the user at the start of running:
@@ -78,7 +75,7 @@ This script requires the following inputs from the user at the start of running:
     - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data
 5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
    ```
-    Generate fancier HTML pages? (yes/no) > 
+    Generate fancier HTML pages? (yes/no) >
    ```
 
 _main.py can process and serialize one RDF file, or be fed a directory that contains multiple RDF files. If it is the latter, the script will iterate through all RDF files within the directory (including those in folders contained within the directory) to format the RDF file, and to produce the Turtle, N-Triple, JSON-LD, and HTML+RDFa serializations, which will be stored in the same location as the input RDF file._
@@ -125,3 +122,39 @@ This function uses the lxml.etree library to parse the HTML file and adjust the 
 It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triple, and JSON-LD formats within the page, with download links beside each visualization.
 
 Using `fancify_HTML()` is completely optional.
+
+## Specifications and Idiosyncrasies
+
+### Finding the resource DOI
+To access the basic information for the resource, the scripts need to identify which `rdf:Description` element describes the whole resource. Currently, this is done 2 ways.
+In XSL, the scripts search for the `rdf:Description/@rdf:about` that starts with `https://doi.org` and does not contain `#`:
+    ```xml
+    ./rdf:RDF/rdf:Description[not(contains(@rdf:about, '#')) and starts-with(@rdf:about, 'https://doi.org')]
+    ```
+This meets the current standard of using a DOI without a `#` to identify a top-level resource, with resources described within this resource identified with `https://doi.org/top-level-resource#resource-described`. Testing that the identifier starts with `https://doi.org` ensures that the script does not mis-identify an `rdf:Description` describing a blank node, which also would not contain a `#`.
+
+In `serialize.py`, the `get_doi()` function uses RDFLib to find the triple where rdf:type has the object `http://www.w3.org/2004/02/skos/core#ConceptScheme` or `http://rdfs.org/ns/void#Dataset`, which are currently the resource types used within UWLSWD resources:
+    ```python
+    for s, p, o in graph.triples((None, rdflib.URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"), None)):
+            if ("http://www.w3.org/2004/02/skos/core#ConceptScheme" in o) or ("http://rdfs.org/ns/void#Dataset" in o):
+                 doi = s
+    ```
+
+### Generating GitHub Pages URIs
+`main.py` generates the GitHub pages URI of the resource based on the file path that the user inputs.
+The file path is entered relative to the local UWLSWD repo folder, where `main.py` is run from.
+First, the file extension '.rdf' is removed from the input file path:
+    ```python
+    file_path_noext = file_path.replace(".rdf", "")
+    ```
+Then this is concatenated with "https://uwlib-cams.github.io/", which also removes the command line ../ which accesses a parent directory, and replaces and back-slashes with forward-slashes:
+    ```python
+    uri_path = "https://uwlib-cams.github.io/" + file_path_noext.replace("../", "").replace("\\", "/")
+    ```
+
+To ensure that the GitHub pages URI is generated properly, the top-level repository containing the RDF file(s) being serialized should be parallel to the UWLSWD folder. This means that **the input file path must not contain any folders that should not be included in the GitHub pages URI**.
+
+Example input file paths:
+`../uwlswd_vocabs/childrens_literature_categories` :heavy_check_mark:
+`../uwlswd_vocabs` :heavy_check_mark:
+`../local_folder/uwlswd_vocabs` :x:

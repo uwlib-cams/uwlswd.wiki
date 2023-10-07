@@ -1,9 +1,9 @@
 \[ &#x1f6a7; SEE [WORKING DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing) TO SUGGEST CHANGES\*\]  
-\* *UW NetID access* 
+\* *UW NetID access*
 
 # University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
 
-University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials. 
+University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials.
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
 
@@ -12,7 +12,7 @@ This wiki page is intended to provide guidance for Libraries’ stakeholders con
 
 > -----
 
-The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings. 
+The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings.
 
 For further information please contact ries07@uw.edu.
 
@@ -199,8 +199,8 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Repeatable.
     - rdf:Description/dct:source/@rdf:resource
         - IRI value.
-        - Use when IRI for the source of the COnceptScheme is known.
-            - If the source is known but the IRI of the source is knot known, OK to use dc:source with a literal value.
+        - Use when IRI for the source of the ConceptScheme is known.
+            - If the source is known but the IRI of the source is not known, OK to use dc:source with a literal value.
         - dct:source is repeatable.
     - rdf:Description/dct:provenance
         - IRI value.
@@ -226,7 +226,7 @@ Following this, each term being considered for use in your data must be evaluate
 
 #### Label
 
-- In RDF representations, term labels are commonly provided using the property [rdfs:label](https://www.w3.org/TR/rdf-schema/#ch_label). 
+- In RDF representations, term labels are commonly provided using the property [rdfs:label](https://www.w3.org/TR/rdf-schema/#ch_label).
 
 #### Definition or description
 
