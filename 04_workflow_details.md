@@ -126,15 +126,21 @@ Using `fancify_HTML()` is completely optional.
 ## Specifications and Idiosyncrasies
 
 ### Finding the resource DOI
-To access the basic information for the resource, the scripts need to identify which `rdf:Description` element describes the whole resource. Currently, this is done 2 ways.
+To access the basic information for the resource, the scripts need to identify which `rdf:Description` element describes the whole resource.
+
+Currently, this is done 2 ways.
+
 In XSL, the scripts search for the `rdf:Description/@rdf:about` that starts with `https://doi.org` and does not contain `#`:
+
     ```xml
     ./rdf:RDF/rdf:Description[not(contains(@rdf:about, '#')) and starts-with(@rdf:about, 'https://doi.org')]
     ```
+
 This meets the current standard of using a DOI without a `#` to identify a top-level resource, with resources described within this resource identified with `https://doi.org/top-level-resource#resource-described`. Testing that the identifier starts with `https://doi.org` ensures that the script does not mis-identify an `rdf:Description` describing a blank node, which also would not contain a `#`.
 
 In `serialize.py`, the `get_doi()` function uses RDFLib to find the triple where rdf:type has the object `http://www.w3.org/2004/02/skos/core#ConceptScheme` or `http://rdfs.org/ns/void#Dataset`, which are currently the resource types used within UWLSWD resources:
-    ```python
+
+    ```Python
     for s, p, o in graph.triples((None, rdflib.URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"), None)):
             if ("http://www.w3.org/2004/02/skos/core#ConceptScheme" in o) or ("http://rdfs.org/ns/void#Dataset" in o):
                  doi = s
@@ -143,12 +149,16 @@ In `serialize.py`, the `get_doi()` function uses RDFLib to find the triple where
 ### Generating GitHub Pages URIs
 `main.py` generates the GitHub pages URI of the resource based on the file path that the user inputs.
 The file path is entered relative to the local UWLSWD repo folder, where `main.py` is run from.
+
 First, the file extension '.rdf' is removed from the input file path:
-    ```python
+
+    ```Python
     file_path_noext = file_path.replace(".rdf", "")
     ```
+
 Then this is concatenated with "https://uwlib-cams.github.io/", which also removes the command line ../ which accesses a parent directory, and replaces and back-slashes with forward-slashes:
-    ```python
+
+    ```Python
     uri_path = "https://uwlib-cams.github.io/" + file_path_noext.replace("../", "").replace("\\", "/")
     ```
 
