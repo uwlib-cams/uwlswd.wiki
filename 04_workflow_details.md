@@ -156,15 +156,20 @@ First, the file extension '.rdf' is removed from the input file path:
 file_path_noext = file_path.replace(".rdf", "")
 ```
 
-Then this is concatenated with "https://uwlib-cams.github.io/", which also removes the command line ../ which accesses a parent directory, and replaces and back-slashes with forward-slashes:
+This is concatenated with "https://uwlib-cams.github.io/", which also removes the command line ../ which accesses a parent directory, and replaces back-slashes with forward-slashes:
 
 ```py
 uri_path = "https://uwlib-cams.github.io/" + file_path_noext.replace("../", "").replace("\\", "/")
 ```
 
+The URI path is used to add the correct `dct:hasFormat` triples to each serialization in `serialize.py()`.
+
 To ensure that the GitHub pages URI is generated properly, the top-level repository containing the RDF file(s) being serialized should be parallel to the UWLSWD folder. This means that **the input file path must not contain any folders that should not be included in the GitHub pages URI**.
 
 Example input file paths:
+
 `../uwlswd_vocabs/childrens_literature_categories` :heavy_check_mark:
+
 `../uwlswd_vocabs` :heavy_check_mark:
+
 `../local_folder/uwlswd_vocabs` :x:
