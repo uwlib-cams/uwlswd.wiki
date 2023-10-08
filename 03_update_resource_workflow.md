@@ -20,7 +20,7 @@ If the serialization workflow is being used to update or move a resource, the fo
 2. If the resource is being moved, remove the dct:hasFormat triples that contain the old location. dct:hasFormat triples with the updated URI do not need to be added to the RDF/XML. If they are not already in the RDF/XML, the serialize() function will add them.
 
 ## 2. Generate and upload DataCite metadata if any information has changed
-**If the RDF/XML meets current minimal requirements, run the following instructions in command line from the top-level UWLSWD folder to generate updated DataCite metadata.**
+**If the RDF/XML meets current minimal requirements, run the following instructions in command line from the top-level UWLSWD folder to generate updated DataCite metadata:**
 
 `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 

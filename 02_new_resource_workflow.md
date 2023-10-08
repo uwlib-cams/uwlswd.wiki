@@ -25,7 +25,7 @@ Once the draft DOI has been created in DataCite, insert the DOI as appropriate i
 
 ## 3. Generate and upload DataCite metadata
 
-To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder.
+To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder:
 
 `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 
