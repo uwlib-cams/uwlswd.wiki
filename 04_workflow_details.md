@@ -59,12 +59,12 @@ The script:
 - Uses RDFLib to process the RDF/XML file and save it in the RDFLib style
 - Runs serialize.py to produce Turtle, N-Triple, and JSON serializations
 - Uses Saxon to call the HTML + RDFa stylesheets to produce the human-readable serialization
-- Optionally, runs fancify_HTML() to produce a web-page with multiple visualizations of the data
+- Optionally, runs `fancify_HTML()` to produce a web-page with multiple visualizations of the data
 
 ## `serialize.py`
 [serialize.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/serialize.py):
 - Uses RDFLib to produce Turtle, N-Triple, and JSON serializations from the RDF/XML input
-- Adds the appropriate dct:hasFormat triples to each serialization
+- Adds the appropriate dct:format and dct:hasFormat triples to each serialization
 - Saves these serializations in the same location as the original file
 
 *NOTE: serialize.py can be run with any of the above formats as input, currently main.py only accepts RDF/XML*
@@ -72,24 +72,28 @@ The script:
 ## HTML + RDFa stylesheets
 *NOTE: there are currently two workflows that use seperate XSL sheets*
 
-- *for old resources - rdf2htmlrdfa-plusdc.xsl uses dc2schemaorg.xsl to generate schema.org markup from the DataCite XML files*
-   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa-plusdc.xsl"`
+- *for old resources - rdf2htmlrdfa-plusdc.xsl uses dc2schemaorg.xsl to generate Schema.org markup from the DataCite XML files*
 - *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl uses rdf2schemaorg.xsl*
-   - *in main.py:* `rdf2rdfa_stylesheet = "xsl/rdf2htmlrdfa.xsl"`
 
 XSLT stylesheets are used to generate the HTML + RDFa serialization from RDF/XML.
 
 ### `rdf2htmlrdfa.xsl`
-[rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) generates the HTML+RDFa file, including:
-- adds the title and description of the dataset or vocabulary at the top of the HTML page
-- calls the rdf2schemaorg template from [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) which generates schema.org metadata from the RDF/XML file
-- adds the dct:hasFormat triple containing the link to the RDF/XML file as a node within the input file's data
-- passes all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object including embedded RDFa
+[rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) generates the HTML+RDFa file.
+This includes:
+- adding the title and description of the dataset or vocabulary at the top of the HTML page
+- calling the rdf2schemaorg template from [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) which generates schema.org metadata from the RDF/XML file
+- adding the appropriate dct:format triple and the dct:hasFormat triple containing the link to the RDF/XML file as a node within the input file's data
+- passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object including embedded RDFa
+
+### `rdf2schemaorg.xsl`
+
+### `rdf2htmlrdfa-plusdc.xsl`
+
+### `dc2schemaorg.xsl`
 
 ### `rdf2rdfa-table.xsl`
 
 [rdf2rdfa-table.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2rdfa-table.xsl)
-
 
 ## `fancyhtml.py`
 
