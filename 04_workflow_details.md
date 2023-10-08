@@ -49,7 +49,7 @@ The UWLSWD serialization workflow takes a resource in RDF/XML and:
 - generates Turtle, N-Triple, and JSON-LD serializations of the resource
 - generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
 - ensures each serialization (including the original RDF/XML) has the correct dct:format and dct:hasFormat triples
-- optionally, [adds representations of each serialization as tabs on the HTML page](#fancyhtml.py).
+- optionally, [adds representations of each serialization as tabs on the HTML page](#fancyhtmlpy).
 
 ## `main.py`
 
