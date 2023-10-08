@@ -1,15 +1,6 @@
-# UWLSWD Serialization
 :page_facing_up::pencil2: DRAFT
 
-The UWLSWD serialization workflow takes a resource in RDF/XML and:
-
-- formats the RDF/XML file using Python's [RDFLib library](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
-- generates Turtle, N-Triple, and JSON-LD serializations of the resource
-- generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
-- ensures each serialization (including the original RDF/XML) has the correct dct:hasFormat triples
-- optionally, adds representations of each serialization as tabs on the HTML page
-
-## Dependencies
+# Dependencies
 *[Installing Python packages](https://packaging.python.org/en/latest/tutorials/installing-packages/) may require* `pip` *in place of* `pip3` *for some systems*  
 - [Python](https://www.python.org/downloads/) for Windows or WSL (recommend v3.8 or above)
 - [`lxml.etree`](https://lxml.de/installation.html#installation)
@@ -34,6 +25,31 @@ Analysis time: 378.7204 milliseconds
 <?xml version="1.0" encoding="UTF-8"?>2023-09-20-07:00Execution time: 64.2685ms
 Memory used: 11Mb
 ```
+
+# DataCite Metadata Generation
+
+DataCite metadata can be generated from RDF/XML that meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl).
+
+To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder.
+
+`java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+
+Any missing values will output warnings to command line so that the RDF/XML can be corrected before the script is re-run.
+
+  - Values required by the [DataCite schema](https://schema.datacite.org/) will be preceded with 'REQUIRED VALUE MISSING'.
+  - Errors related to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) will be preceded by 'WARNING'. These errors may result in missing required values. For details on agents.xml see [specifications and idiosyncrasies](s#specifications-and-idiosyncrasies)
+  - Missing values that may be included in DataCite metadata but are not required will also be output to command line
+
+
+# UWLSWD Serialization
+
+The UWLSWD serialization workflow takes a resource in RDF/XML and:
+
+- formats the RDF/XML file using Python's [RDFLib library](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
+- generates Turtle, N-Triple, and JSON-LD serializations of the resource
+- generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
+- ensures each serialization (including the original RDF/XML) has the correct dct:hasFormat triples
+- optionally, adds representations of each serialization as tabs on the HTML page
 
 ## [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py)
 This script requires the following inputs from the user at the start of running:
@@ -173,3 +189,11 @@ Example input file paths:
 `../uwlswd_vocabs` :heavy_check_mark:
 
 `../local_folder/uwlswd_vocabs` :x:
+
+### `agents.xml`
+
+UWLSWD Guidelines prefer IRI values for identifying creators, publishers, and contributors. However, the DataCite schema requires literal values. To accommodate this, all agents that appear in UWLSWD resources must be added to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml), where each agent element has the optional subelements of schema:name and schema:sameAs to describe the agent.
+
+[rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl) uses agents.xml to match agent IRIs from the RDF/XML with schema:sameAs and retrieve the correlating schema:name to output to the DataCite metadata. If the agent IRI does not have a correlated literal, the agent can not be represented in the DataCite metadata.
+
+[rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) also uses agents.xml to describe each agent.
