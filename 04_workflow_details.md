@@ -86,11 +86,11 @@ This includes:
 - passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object including embedded RDFa
 
 ### `rdf2schemaorg.xsl`
-[rdf2schemaorg.xsl]((https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `script` element in the HTML + RDFa serialization of the resource.
+[rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `script` element in the HTML + RDFa serialization of the resource.
 For details on the mapping between RDF/XML elements and [Schema.org Dataset](https://schema.org/Dataset) properties, see the [rdfxml-datacite-schema.org spreadsheet](https://docs.google.com/spreadsheets/d/1jKYPFzhE_iNsqrekX696_wFehq9NTM4v212J41jGv0s/edit#gid=0).
 
 ### `rdf2htmlrdfa-plusdc.xsl`
-[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using the pre-existing DataCite metadata file located in UWLSWD/DataCite, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file
+[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using the pre-existing DataCite metadata file located in UWLSWD/DataCite, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
 
 ### `dc2schemaorg.xsl`
 [dc2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/dc2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
@@ -106,7 +106,9 @@ main.py includes an option to run `fancify_HTML()` (located in [fancyhtml.py](ht
 This function uses the lxml.etree library to parse the HTML file and adjust the formatting and content.
 It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triple, and JSON-LD formats within the page, with download links beside each visualization.
 
-![fancy1.png](images/fancy1.png) ![fancy2.png](images/fancy2.png)
+![fancy1.png](images/fancy1.png)
+
+![fancy2.png](images/fancy2.png)
 
 Using `fancify_HTML()` is completely optional.
 
