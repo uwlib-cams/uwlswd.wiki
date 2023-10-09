@@ -28,7 +28,7 @@ Memory used: 11Mb
 
 # DataCite Metadata Generation
 
-DataCite metadata can be generated from RDF/XML that meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl).
+DataCite metadata can be generated from a resource's RDF/XML if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl).
 
 To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder:
 
@@ -38,7 +38,7 @@ Any missing values will output warnings to command line so that the RDF/XML can 
 
   - Values required by the [DataCite schema](https://schema.datacite.org/) will be preceded with 'REQUIRED VALUE MISSING'.
   - Errors related to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) will be preceded by 'WARNING'. These errors may result in missing required values. For details on agents.xml see [specifications and idiosyncrasies](#specifications-and-idiosyncrasies).
-  - Missing values that may be included in DataCite metadata but are not required will also be output to command line
+  - Missing values that may be included in DataCite metadata but are not required will also be output to command line.
 
 
 # UWLSWD Serialization
@@ -47,9 +47,9 @@ The UWLSWD serialization workflow takes a resource in RDF/XML and:
 
 - formats the RDF/XML file using Python's [RDFLib library](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
 - generates Turtle, N-Triple, and JSON-LD serializations of the resource
-- generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying the resource
+- generates a basic HTML page containing embedded Schema.org data and an RDFa table displaying and describing the resource triples
 - ensures each serialization (including the original RDF/XML) has the correct dct:format and dct:hasFormat triples
-- optionally, [adds representations of each serialization as tabs on the HTML page](#fancyhtmlpy).
+- optionally, [adds representations of each serialization as tabs on the HTML page](#fancyhtmlpy)
 
 ## `main.py`
 
@@ -86,14 +86,18 @@ This includes:
 - passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object including embedded RDFa
 
 ### `rdf2schemaorg.xsl`
+[rdf2schemaorg.xsl]((https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `script` element in the HTML + RDFa serialization of the resource.
+For details on the mapping between RDF/XML elements and [Schema.org Dataset](https://schema.org/Dataset) properties, see the [rdfxml-datacite-schema.org spreadsheet](https://docs.google.com/spreadsheets/d/1jKYPFzhE_iNsqrekX696_wFehq9NTM4v212J41jGv0s/edit#gid=0).
 
 ### `rdf2htmlrdfa-plusdc.xsl`
+[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using the pre-existing DataCite metadata file located in UWLSWD/DataCite, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file
 
 ### `dc2schemaorg.xsl`
+[dc2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/dc2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
 
 ### `rdf2rdfa-table.xsl`
 
-[rdf2rdfa-table.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2rdfa-table.xsl)
+[rdf2rdfa-table.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2rdfa-table.xsl) produces an HTML table embedded with RDFa that displays the resource's triples.
 
 ## `fancyhtml.py`
 
@@ -101,6 +105,8 @@ main.py includes an option to run `fancify_HTML()` (located in [fancyhtml.py](ht
 
 This function uses the lxml.etree library to parse the HTML file and adjust the formatting and content.
 It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triple, and JSON-LD formats within the page, with download links beside each visualization.
+
+![fancy1.png](images/fancy1.png) ![fancy2.png](images/fancy2.png)
 
 Using `fancify_HTML()` is completely optional.
 
