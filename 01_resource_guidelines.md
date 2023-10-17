@@ -1,9 +1,9 @@
 \[ &#x1f6a7; SEE [WORKING DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing) TO SUGGEST CHANGES\*\]  
-\* *UW NetID access* 
+\* *UW NetID access*
 
 # University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
 
-University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials. 
+University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials.
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
 
@@ -12,7 +12,7 @@ This wiki page is intended to provide guidance for Libraries’ stakeholders con
 
 > -----
 
-The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings. 
+The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings.
 
 For further information please contact ries07@uw.edu.
 
@@ -115,30 +115,34 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Value of rdf:resource is http://www.w3.org/2004/02/skos/core#ConceptScheme.
         - IRI value only.
         - rdf:type is repeatable.
-    - rdf:Description/schema:additionalType
-        - Literal value taken from the DataCite controlled list "resourceTypeGeneral" published in Appendix 1 of the [Datacite Schema 4.4](http://schema.datacite.org/meta/kernel-4.4/doc/DataCite-MetadataKernel_v4.4.pdf).
-        - For a ConceptScheme, the value will be "Dataset."
+    - rdf:Description/schema:disambiguatingDescription
+        - Literal value taken from the UW Libraries [controlled list](https://docs.google.com/spreadsheets/d/1jKYPFzhE_iNsqrekX696_wFehq9NTM4v212J41jGv0s/edit?usp=sharing) of Resource Types.
+        - For a ConceptScheme, the value will be "SKOS Concept Scheme."
         - Insert @xml:lang with appropriate value.
         - Not repeatable.
-    - rdf:Description/dc:creator
-        - Literal value.
-        - Insert @xml:lang with appropriate value.
-        - Enter the label for the creator(s).
-        - If IRI for creator is known, use dct:creator (see "The following elements are recommended" below).
-        - Anticipated value is "University of Washington Libraries."
+    - rdf:Description/dc:creator OR rdf:Description/dct:creator
+        - There are two possibilities:
+            - If IRI is known, enter it as the value of dct:creator and do not enter dc:creator with a literal value.
+            - If IRI is not known, enter the creator label as the value of dc:creator.
+            - In both cases, the agent/creator should be entered into [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml).
+                - [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) can accommodate a name/label/literal, an IRI, or both.
+        - When entering a literal (not the IRI), insert @xml:lang with appropriate value.
+        - Anticipated value is <http://viaf.org/viaf/139541794>.
         - Repeatable.
     - rdf:Description/dct:title
         - Literal value.
         - Insert @xml:lang with appropriate value.
         - Enter the title; there are no rules for formulating original titles at present.
         - Not repeatable.
-    - rdf:Description/dc:publisher
-        - Literal value.
-        - Insert @xml:lang with appropriate value.
-        - Enter the label for the publisher.
-        - If IRI for publisher is known, use dct:publisher (see "The following elements are recommended" below).
-        - Anticipated value is "University of Washington Libraries."
-        - Repeatable.
+    - rdf:Description/dc:publisher OR rdf:Description/dct:publisher
+        - There are two possibilities:
+            - If IRI is known, enter it as the value of dct:publisher and do not enter dc:publisher with a literal value.
+            - If IRI is not known, enter the publisher label as the value of dc:publisher.
+            - In both cases, the agent/publisher should be entered into [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml).
+                - [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) can accommodate a name/label/literal, an IRI, or both.
+        - When entering a literal (not the IRI), insert @xml:lang with appropriate value.
+        - Anticipated value is <http://viaf.org/viaf/139541794>.
+        - Not repeatable.
     - rdf:Description/dct:issued
         - Literal value.
         - Enter date published. Year only (YYYY) is preferred.
@@ -180,36 +184,23 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
                 - The third number increments as patches, also backward-compatible, are introduced.
         - Not repeatable.
 - The following elements are recommended:
-    - rdf:Description/dct:creator/@rdf:resource
-        - IRI value.
-        - Use when the IRI for a creator is known.
-        - Anticipated value is the IRI for UW Libraries, http://viaf.org/viaf/139541794.
-        - dct:creator is repeatable.
     - rdf:Description/dct:alternative
         - Literal value.
         - Insert @xml:lang with appropriate value.
         - Enter an alternative title; there are no rules for formulating original titles at present.
         - Repeatable.
-    - rdf:Description/dct:publisher
-        - IRI value.
-        - Use when the IRI for a publisher is known.
-        - Anticipated value is the IRI for UW Libraries, http://viaf.org/viaf/139541794.
+    - rdf:Description/dc:contributor OR rdf:Description/dct:contributor
+        - There are two possibilities:
+            - If IRI is known, enter it as the value of dct:contributor and do not enter dc:contributor with a literal value.
+            - If IRI is not known, enter the contributor label as the value of dc:contributor.
+            - In both cases, the agent/contributor should be entered into [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml).
+                - [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) can accommodate a name/label/literal, an IRI, or both.
+        - When entering a literal (not the IRI), insert @xml:lang with appropriate value.
         - Repeatable.
-    - rdf:Description/dc:contributor
-        - Literal value.
-        - Insert @xml:lang with appropriate value.
-        - Enter the label for the contributor(s) if known.
-        - All contributors should be entered as a literal value of dc:contributor.
-            - If IRI for contributor is known, use dct:contibutor (see directly below).
-        - Repeatable.
-    - rdf:Description/dct:contributor/@rdf:resource
-        - IRI value.
-        - Use when the IRI for a contributor is known.
-        - dct:contributor is repeatable.
     - rdf:Description/dct:source/@rdf:resource
         - IRI value.
-        - Use when IRI for the source of the COnceptScheme is known.
-            - If the source is known but the IRI of the source is knot known, OK to use dc:source with a literal value.
+        - Use when IRI for the source of the ConceptScheme is known.
+            - If the source is known but the IRI of the source is not known, OK to use dc:source with a literal value.
         - dct:source is repeatable.
     - rdf:Description/dct:provenance
         - IRI value.
@@ -235,7 +226,7 @@ Following this, each term being considered for use in your data must be evaluate
 
 #### Label
 
-- In RDF representations, term labels are commonly provided using the property [rdfs:label](https://www.w3.org/TR/rdf-schema/#ch_label). 
+- In RDF representations, term labels are commonly provided using the property [rdfs:label](https://www.w3.org/TR/rdf-schema/#ch_label).
 
 #### Definition or description
 
