@@ -16,7 +16,7 @@ This allows the serialization script to generate the correct GitHub pages URIs f
 
 ## 1. Preprocessing
 If the serialization workflow is being used to update or move a resource, the following steps may need to be completed before running main.py:
-1. Increment the schema:version number in the RDF/XML - [see details on versioning LINK TO BE ADDED](link here)
+1. Increment the schema:version number in the RDF/XML - see [further information about versioning](07_versioning)
 2. If the resource is being moved, remove the dct:hasFormat triples that contain the old location. dct:hasFormat triples with the updated URI do not need to be added to the RDF/XML. If they are not already in the RDF/XML, the serialize() function will add them.
 
 ## 2. Generate and upload DataCite metadata if any information has changed
