@@ -1,7 +1,6 @@
 # CONTENTS
 - [Guidelines](01_resource_guidelines) for creating and modeling new resources
-- [Steps for Creating](02_new_resource_workflow) New UWLSWD Resources using the serialization workflow
-- [Steps for Updating](03_update_resource_workflow) UWLSWD Resources
+- [Steps for creating and updating](02_resource_workflow) UWLSWD Resources using the serialization workflow
 - [Details](04_workflow_details) of the UWLSWD Serialization Workflow
 - [UWLSWD IRIs](05_uwlswd_iris)
 - [Naming conventions](06_naming_conventions)
