@@ -87,7 +87,7 @@ This includes:
 
 ### `rdf2schemaorg.xsl`
 [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `script` element in the HTML + RDFa serialization of the resource.
-For details on the mapping between RDF/XML elements and [Schema.org Dataset](https://schema.org/Dataset) properties, see the [rdfxml-datacite-schema.org spreadsheet](https://docs.google.com/spreadsheets/d/1jKYPFzhE_iNsqrekX696_wFehq9NTM4v212J41jGv0s/edit#gid=0).
+For details on the mapping between RDF/XML elements and [Schema.org Dataset](https://schema.org/Dataset) properties, see the [rdfxml-datacite-schema.org spreadsheet](https://docs.google.com/spreadsheets/d/1jKYPFzhE_iNsqrekX696_wFehq9NTM4v212J41jGv0s/edit?usp=sharing).
 
 ### `rdf2htmlrdfa-plusdc.xsl`
 [rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using the pre-existing DataCite metadata file located in UWLSWD/DataCite, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
