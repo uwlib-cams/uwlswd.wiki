@@ -77,6 +77,6 @@ Use portion of the DOI following `10.6069/` as file name.
 |---|---|---|
 | Newspaper Genre List | 10.6069/UWLIB.55.D.5 | uwlib.55.d.5.xml |
 | Linked Data Platform Vocabulary | 10.6069/UWLIB.55.B.1 | uwlib.55.b.1.xml |
-| Instances of the ProvenanceStatement Class | 10.6069/uwlswd.2e2b-y833 | uwlswd.2e2b-y833 |
+| Instances of the ProvenanceStatement Class | 10.6069/uwlswd.2e2b-y833 | uwlswd.2e2b-y833.xml |
 
 \*\**Check for file-name errors when exporting / downloading XML files from DataCite!* See [notes](09_notes#datacite-file-name-errors)
