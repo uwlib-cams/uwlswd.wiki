@@ -1,7 +1,7 @@
 \[ &#x1f6a7; SEE [WORKING DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing) TO SUGGEST CHANGES\*\]  
 \* *UW NetID access*
 
-# University of Washington Libraries Semantic Web Data: Guidelines for creating and modeling new resources
+# University of Washington Libraries Semantic Web Data: Guidelines for Creating and Modeling New Resources
 
 University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials.
 
@@ -22,7 +22,7 @@ For further information please contact ries07@uw.edu.
 > ## STEP \#2 [SELECT A DATASET](https://www.w3.org/TR/ld-bp/#SELECT):
 > Select a dataset that provides benefit to others for reuse.
 
-### Creating New Resources?
+### Creating new resources?
 
 *Is a new property, class, or other term needed for the data you want to create?*
 
