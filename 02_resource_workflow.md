@@ -11,7 +11,7 @@ The RDF/XML file(s) can be in subfolders within the repository, but the reposito
   | --- [uwlswd repository]
   | ...
 ```
-This allows the serialization script to generate the correct GitHub pages URIs for the resource, see [workflow details](04_workflow_details#generating-github-pages-uris) for more information on this process.
+This allows the serialization script to generate the correct GitHub pages URIs for the resource, see Workflow Details > [Generating GitHub Pages URIs](04_workflow_details#generating-github-pages-uris) for more information on this process.
 
 ## 1. Create or Update Resource
 
@@ -20,7 +20,7 @@ You will need this resource serialized as RDF/XML to generate Turtle, N-Triple, 
 
 Per our [versioning guidelines](07_versioning#assigning-and-interpreting-uwlswd-version-numbers), new resources are assigned an initial version of 1-0-0.
 
-See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources, and naming_conventions > [files](06_naming_conventions#files) and [file extensions](06_naming_conventions#file-extensions) for additional information about file management.
+See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources, and Naming Conventions > [files](06_naming_conventions#files) and [file extensions](06_naming_conventions#file-extensions) for additional information about file management.
 
 ### Updated resources
 If the serialization workflow is being used to update or move a resource, the following steps may need to be completed before running main.py:
@@ -115,7 +115,7 @@ Once this is confirmed, you will be prompted to enter:
    ```
    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call [rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) which uses [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl).
    - If you enter no, `main.py` will call [rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) which uses [dc2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/dc2schemaorg.xsl) to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in uwlswd/DataCite/.
-5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see [workflow details](04_workflow_details#fancyhtmlpy) for more information)
+5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see Workflow Details > [fancyhtml.py](04_workflow_details#fancyhtmlpy) for more information)
   ```
    Generate fancier HTML pages? (yes/no) >
   ```
