@@ -18,19 +18,21 @@ This allows the serialization script to generate the correct GitHub pages URIs f
 ### New resources
 You will need this resource serialized as RDF/XML to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML + RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
 
-See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources.
+Per our [versioning guidelines](07_versioning), new resources have an initial version of 1-0-0.
+
+See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources, and naming_conventions > [files](#06_naming_conventions#files) and [file extensions](#06_naming_conventions#file-extensions) for additional information about file management. 
 
 ### Updated resources
 If the serialization workflow is being used to update or move a resource, the following steps may need to be completed before running main.py:
-1. Make any changes needed to the RDF/XML version of the resource
-2. Increment the `schema:version` number in the RDF/XML - see [further information about versioning](07_versioning)
-3. If the resource is being moved, remove the `dct:hasFormat` triples that contain the old location. `dct:hasFormat` triples with the updated URI do not need to be added to the RDF/XML. If they are not already in the RDF/XML, the serialize() function will add them.
+1. Prepare an updated RDF/XML serialization of the resource.
+2. Increment the `schema:version` number in the RDF/XML - see [further information about versioning](07_versioning).
+3. If the resource is being moved, remove the `dct:hasFormat` triples that contain the old location. `dct:hasFormat` triples with the updated URI do not need to be added to the RDF/XML. If they are not already in the RDF/XML, the `serialize()` function will add them.
 
 
 ## 2. Generate and upload DataCite metadata
 ### New resources
 1. Generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.
-2. To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder:
+2. To generate the XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI, run the following instructions in command line from the top-level UWLSWD folder:
 
 `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 
@@ -54,7 +56,7 @@ The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named
 This may include:
   - removing the version from DataCite metadata
   - updating formats/format to 'text/html'
-  - Ensuring title and description values match the RDF/XML dct:title and dct:description values
+  - Ensuring title and description values match the RDF/XML `dct:title` and `dct:description` values
 
 ## 3. Run main.py to serialize data
 
@@ -113,14 +115,14 @@ Once this is confirmed, you will be prompted to enter:
    ```
    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call `rdf2htmlrdfa.xsl` which uses `rdf2schemaorg.xsl`.
    - If you enter no, `main.py` will call `rdf2htmlrdfa-plusdc.xsl` which uses `dc2schemaorg.xsl` to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in uwlswd/DataCite/.
-5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table
+5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see [workflow details](04_workflow_details#fancyhtmlpy) for more information)
   ```
    Generate fancier HTML pages? (yes/no) >
   ```
 
 ## 4. Upload to GitHub
 
-Upload the RDF/XML, Turtle, N-Triple, and HTML + RDFa files to GitHub.
+Upload the RDF/XML, Turtle, N-Triple, JSON-LD, and HTML+RDFa files to GitHub.
 Push the updated DataCite metadata file to GitHub.
 
 For naming and storage guidelines, see [naming conventions](06_naming_conventions).
