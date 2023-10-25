@@ -79,4 +79,4 @@ Use portion of the DOI following `10.6069/` as file name.
 | Linked Data Platform Vocabulary | 10.6069/UWLIB.55.B.1 | uwlib.55.b.1.xml |
 | Instances of the ProvenanceStatement Class | 10.6069/uwlswd.2e2b-y833 | uwlswd.2e2b-y833.xml |
 
-\*\**Check for file-name errors when exporting / downloading XML files from DataCite!* See [notes](09_notes#datacite-file-name-errors)
+\*\**Check for file-name errors when exporting / downloading XML files from DataCite!* See [notes](08_notes#datacite-file-name-errors)
