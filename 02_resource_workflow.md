@@ -13,7 +13,7 @@ The RDF/XML file(s) can be in subfolders within the repository, but the reposito
 ```
 This allows the serialization script to generate the correct GitHub pages URIs for the resource, see Workflow Details > [Generating GitHub Pages URIs](04_workflow_details#generating-github-pages-uris) for more information on this process.
 
-## 1. Create or Update Resource
+## 1. Create or update resources
 
 ### New resources
 You will need this resource serialized as RDF/XML to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML+RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
