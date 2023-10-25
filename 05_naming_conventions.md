@@ -1,4 +1,4 @@
-# Naming conventions
+# Naming Conventions
 **🚧 DRAFT GUIDANCE 🚧**
 
 ## GitHub repositories

@@ -163,7 +163,7 @@ Example input file paths:
 
 `../local_folder/uwlswd_vocabs` :x:
 
-### `agents.xml`
+#### `agents.xml`
 
 UWLSWD Guidelines prefer IRI values for identifying creators, publishers, and contributors. However, the DataCite schema requires literal values. To accommodate this, all agents that appear in UWLSWD resources must be added to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml), where each agent element has the optional subelements of `schema:name` and `schema:sameAs` to describe the agent.
 
