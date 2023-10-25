@@ -1,6 +1,5 @@
-:page_facing_up::pencil2: DRAFT
 # Serialization Workflow Details
-
+:page_facing_up::pencil2: DRAFT
 
 # Dependencies
 *[Installing Python packages](https://packaging.python.org/en/latest/tutorials/installing-packages/) may require* `pip` *in place of* `pip3` *for some systems*  
