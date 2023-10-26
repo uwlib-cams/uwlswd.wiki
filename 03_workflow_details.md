@@ -155,6 +155,8 @@ The URI path is used to add the correct `dct:hasFormat` triples to each serializ
 
 To ensure that the GitHub pages URI is generated properly, the top-level repository containing the RDF file(s) being serialized should be parallel to the UWLSWD folder. This means that **the input file path must not contain any folders that should not be included in the GitHub pages URI**.
 
+See [setting up local repositories](02_resource_workflow#0-setting-up-local-repositories-for-running-scripts) for instructions. 
+
 Example input file paths:
 
 `../uwlswd_vocabs/childrens_literature_categories` :heavy_check_mark:
