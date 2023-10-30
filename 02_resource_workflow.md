@@ -32,24 +32,32 @@ If the serialization workflow is being used to update or move a resource, the fo
 ## 2. Generate and upload DataCite metadata
 ### New resources
 1. Generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.
-2. To generate the XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI, run the following instructions in command line from the top-level UWLSWD folder:
-
-`java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+2. To generate the XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI, run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) from the top-level UWLSWD folder.
 
 If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
 If this occurs, update the RDF/XML as necessary and run the script again.
 
 The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named for the last segment of the resource DOI. See Naming conventions > [DOI metadata file names](https://github.com/uwlib-cams/uwlswd/wiki/05_naming_conventions#doi-metadata-file-names) for further information.
+
+To run the script, you will need:
+1. the terminal open in the top-level UWLSWD folder
+2. the full directory path to the Saxon HE .jar file
+3. the Saxon HE version number
+4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from
 
 ### Updated resources
-**If the RDF/XML meets current minimal requirements, run the following instructions in command line from the top-level UWLSWD folder to generate updated DataCite metadata:**
-
-`java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+**If the RDF/XML meets current minimal requirements, run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) from the top-level UWLSWD folder to generate updated DataCite metadata:**
 
 If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
 If this occurs, update the RDF/XML as necessary and run the script again.
 
 The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named for the last segment of the resource DOI. See Naming conventions > [DOI metadata file names](https://github.com/uwlib-cams/uwlswd/wiki/05_naming_conventions#doi-metadata-file-names) for further information.
+
+To run the script, you will need:
+1. the terminal open in the top-level UWLSWD folder
+2. the full directory path to the Saxon HE .jar file
+3. the Saxon HE version number
+4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from 
 
 **If the RDF/XML is an older resource and does not meet current minimal requirements, changes to DataCite metadata must be made manually.**
 

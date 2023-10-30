@@ -29,11 +29,9 @@ Memory used: 11Mb
 
 # DataCite metadata generation
 
-DataCite metadata can be generated from a resource's RDF/XML serialization if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl).
+DataCite metadata can be generated from a resource's RDF/XML serialization if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py).
 
-To generate the DataCite metadata, run the following instructions in command line from the top-level UWLSWD folder:
-
-`java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl), and can process a single RDF file or a folder containing multiple RDF files.
 
 Any missing values will output warnings to command line so that the RDF/XML can be corrected before the script is re-run.
 
@@ -41,6 +39,10 @@ Any missing values will output warnings to command line so that the RDF/XML can 
   - Errors related to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) will be preceded by 'WARNING'. These errors may result in missing required values. For details on agents.xml see [specifications and idiosyncrasies](#specifications-and-idiosyncrasies).
   - Missing values that may be included in DataCite metadata but are not required will also be output to command line.
 
+
+[rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl) can also be run from the top-level UWLSWD folder in command line to process a single RDF/XML file:
+
+  `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
 
 # UWLSWD serialization
 
@@ -155,7 +157,7 @@ The URI path is used to add the correct `dct:hasFormat` triples to each serializ
 
 To ensure that the GitHub pages URI is generated properly, the top-level repository containing the RDF file(s) being serialized should be parallel to the UWLSWD folder. This means that **the input file path must not contain any folders that should not be included in the GitHub pages URI**.
 
-See [setting up local repositories](02_resource_workflow#0-setting-up-local-repositories-for-running-scripts) for instructions. 
+See [setting up local repositories](02_resource_workflow#0-setting-up-local-repositories-for-running-scripts) for instructions.
 
 Example input file paths:
 
