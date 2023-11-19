@@ -80,6 +80,8 @@ The script:
 
 XSLT stylesheets are used to generate the HTML+RDFa serialization from RDF/XML.Users are prompted to select which workflow to use at the start of running main.py.
 
+UWLSWD's HTML+RDFa pages were created with accessibility in mind, using [UW's IT Accessibility Checklist](https://www.washington.edu/accesstech/checklist/), alongside [WebAIM's Web Accessibility Evaluation Tool](https://wave.webaim.org/) and W3C's [HTML Validator Tool](https://validator.w3.org/). 
+
 ### `rdf2htmlrdfa.xsl`
 [rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) generates the HTML+RDFa file.
 This includes:
