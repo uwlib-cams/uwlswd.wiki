@@ -6,6 +6,7 @@
 - [W3C Semantic Web: RDFa Validator](https://www.w3.org/2012/pyRdfa/Validator.html)
 - [Nu Html Checker](https://validator.w3.org/nu/)
 - [Structured Data Linter](http://linter.structured-data.org/)
+- [WebAIM's Web Accessibility Evaluation Tool](https://wave.webaim.org/)
 
 ## Language-tagging
 - Phillips, A., Ed., and M. Davis, Ed., "Tags for Identifying Languages", BCP 47, RFC 5646, DOI 10.17487/RFC5646, September 2009, <https://www.rfc-editor.org/info/rfc5646>.
