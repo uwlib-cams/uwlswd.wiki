@@ -256,10 +256,10 @@ Following this, each term being considered for use in your data must be evaluate
 ## STEP \#8 [PROVIDE MACHINE ACCESS TO DATA](https://www.w3.org/TR/ld-bp/#MACHINE):
 > Provide various ways for search engines and other automated processes to access data using standard Web mechanisms.
 
-### publishing & management workflow
+### Publishing & management workflow
 UWLSWD currently provides access to data via file download, in RDF/XML, Turtle, N-Triples, and JSON-LD.
 
-The UWLSWD Publishinig & Management Workflow has been developed to produce these serializations and prepare resources for publishing.
+The UWLSWD Publishing & Management Workflow has been developed to produce these serializations and prepare resources for publishing.
 
 More information about this process and the workflow are available in [Steps for Creating and Updating UWLSWD Resources](02_resource_workflow) and [Serialization Workflow Details](03_workflow_details).
 
