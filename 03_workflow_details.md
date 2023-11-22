@@ -75,12 +75,12 @@ The script:
 ## HTML + RDFa stylesheets
 *NOTE: there are currently two workflows that use seperate XSL sheets*
 
-- *for old resources - rdf2htmlrdfa-plusdc.xsl includes dc2schemaorg.xsl to generate Schema.org markup from the DataCite XML files*
+- *for old resources - rdf2htmlrdfa-plusdc.xsl includes datacite2schemaorg.xsl to generate Schema.org markup from the DataCite XML files*
 - *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl includes rdf2schemaorg.xsl*
 
 XSLT stylesheets are used to generate the HTML+RDFa serialization from RDF/XML.Users are prompted to select which workflow to use at the start of running main.py.
 
-UWLSWD's HTML+RDFa pages were created with accessibility in mind, using [UW's IT Accessibility Checklist](https://www.washington.edu/accesstech/checklist/), alongside [WebAIM's Web Accessibility Evaluation Tool](https://wave.webaim.org/) and W3C's [HTML Validator Tool](https://validator.w3.org/). 
+UWLSWD's HTML+RDFa pages were created with accessibility in mind, using [UW's IT Accessibility Checklist](https://www.washington.edu/accesstech/checklist/), alongside [WebAIM's Web Accessibility Evaluation Tool](https://wave.webaim.org/) and W3C's [HTML Validator Tool](https://validator.w3.org/).
 
 ### `rdf2htmlrdfa.xsl`
 [rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) generates the HTML+RDFa file.
@@ -96,8 +96,8 @@ This includes:
 ### `rdf2htmlrdfa-plusdc.xsl`
 [rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using a corresponding DataCite metadata file located in uwlswd/DataCite/, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
 
-### `dc2schemaorg.xsl`
-[dc2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/dc2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
+### `datacite2schemaorg.xsl`
+[datacite2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/datacite2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
 
 ### `rdf2rdfa-table.xsl`
 

@@ -57,7 +57,7 @@ To run the script, you will need:
 1. the terminal open in the top-level UWLSWD folder
 2. the full directory path to the Saxon HE .jar file
 3. the Saxon HE version number
-4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from 
+4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from
 
 **If the RDF/XML is an older resource and does not meet current minimal requirements, changes to DataCite metadata must be made manually.**
 
@@ -122,7 +122,7 @@ Once this is confirmed, you will be prompted to enter:
        (yes/no) >
    ```
    - To generate this data from the RDF/XML, enter yes to this prompt and `main.py` will call [rdf2htmlrdfa.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa.xsl) which uses [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl).
-   - If you enter no, `main.py` will call [rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) which uses [dc2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/dc2schemaorg.xsl) to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in uwlswd/DataCite/.
+   - If you enter no, `main.py` will call [rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) which uses [datacite2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/datacite2schemaorg.xsl) to generate Schema.org data from the resource's DataCite metadata XML file, which must be located in uwlswd/DataCite/.
 5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see Workflow Details > [fancyhtml.py](03_workflow_details#fancyhtmlpy) for more information)
   ```
    Generate fancier HTML pages? (yes/no) >
