@@ -1,9 +1,7 @@
 \[ &#x1f6a7; SEE [WORKING DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing) TO SUGGEST CHANGES\*\]  
 \* *UW NetID access*
 
-# University of Washington Libraries Semantic Web Data: Guidelines for Creating and Modeling New Resources
-
-University of Washington Libraries Semantic Web Data (UWLSWD) includes RDF datasets and vocabularies. Published UWLSWD resources range from descriptions of archival and digital collections at the University of Washington Libraries, to RDF properties and classes for local use in creating linked-data descriptions, to RDF representations of widely-used concepts for describing print materials.
+# Guidelines for Creating and Modeling New Resources
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
 
@@ -207,13 +205,13 @@ Modeling for UW Libraries Semantic Web Data is, at this point, done according to
         - Use when a provenance statement is appropriate.
         - The provenance statement should be created as a resource in the dataset ["Instances of the ProvenanceStatement Class"](https://doi.org/10.6069/uwlswd.2e2b-y833).
 
-> ## STEP \#4 [SPECIFY AN APPROPRIATE LICENSE](https://www.w3.org/TR/ld-bp/#LICENSE):
+## STEP \#4 [SPECIFY AN APPROPRIATE LICENSE](https://www.w3.org/TR/ld-bp/#LICENSE):
 > Specify an appropriate open data license. Data reuse is more likely to occur when there is a clear statement about the origin, ownership and terms related to the use of the published data.
 
-> ## STEP \#5 [GOOD URIs FOR LINKED DATA](https://www.w3.org/TR/ld-bp/#HTTP-URIS):
+## STEP \#5 [GOOD URIs FOR LINKED DATA](https://www.w3.org/TR/ld-bp/#HTTP-URIS):
 > The core of Linked Data is a well-considered URI naming strategy and implementation plan, based on HTTP URIs. Consideration for naming objects, multilingual support, data change over time and persistence strategy are the building blocks for useful Linked Data.
 
-> ## STEP \#6 [USE STANDARD VOCABULARIES](https://www.w3.org/TR/ld-bp/#VOCABULARIES):
+## STEP \#6 [USE STANDARD VOCABULARIES](https://www.w3.org/TR/ld-bp/#VOCABULARIES):
 > Describe objects with previously defined vocabularies whenever possible. Extend standard vocabularies where necessary, and create vocabularies (only when required) that follow best practices whenever possible.
 
 ### Evaluating and using existing terms
@@ -246,14 +244,14 @@ Following this, each term being considered for use in your data must be evaluate
     -  If you’ll provide IRI values for the property, do the [rdf:type](https://www.w3.org/1999/02/22-rdf-syntax-ns#type)(s) of the expected value IRIs align with the property’s range? If they don’t align explicitly, could your expected values be defined as a subclass of a class within the property’s range?
 - Likewise, the ranges of properties you’ll use in your data are important to consider when evaluating value IRIs of a given [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class) for use in your dataset.
 
-> ## STEP \#7 [CONVERT DATA](https://www.w3.org/TR/ld-bp/#CONVERT):
+## STEP \#7 [CONVERT DATA](https://www.w3.org/TR/ld-bp/#CONVERT):
 > Convert data to a Linked Data representation. This is typically done by script or other automated processes.
 
-> ## STEP \#8 [PROVIDE MACHINE ACCESS TO DATA](https://www.w3.org/TR/ld-bp/#MACHINE):
+## STEP \#8 [PROVIDE MACHINE ACCESS TO DATA](https://www.w3.org/TR/ld-bp/#MACHINE):
 > Provide various ways for search engines and other automated processes to access data using standard Web mechanisms.
 
-> ## STEP \#9 [ANNOUNCE NEW DATA SETS](https://www.w3.org/TR/ld-bp/#ANNOUNCE):
+## STEP \#9 [ANNOUNCE NEW DATA SETS](https://www.w3.org/TR/ld-bp/#ANNOUNCE):
 > Remember to announce new data sets on an authoritative domain. Importantly, remember that as a Linked Open Data publisher, an implicit social contract is in effect.
 
-> ## STEP \#10 [RECOGNIZE THE SOCIAL CONTRACT](https://www.w3.org/TR/ld-bp/#SOCIAL-CONTRACT):
+## STEP \#10 [RECOGNIZE THE SOCIAL CONTRACT](https://www.w3.org/TR/ld-bp/#SOCIAL-CONTRACT):
 > Recognize your responsibility in maintaining data once it is published. Ensure that the dataset(s) remain available where your organization says it will be and is maintained over time.
