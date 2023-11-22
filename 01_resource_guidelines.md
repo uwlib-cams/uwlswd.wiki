@@ -10,7 +10,9 @@ This wiki page is intended to provide guidance for Libraries’ stakeholders con
 
 > -----
 
-The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document. Where available, information specific to UWLSWD linked-data publishing practices is added below these headings.
+The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C document.
+
+Where available, information specific to UWLSWD linked-data publishing practices is added below these headings.
 
 For further information please contact ries07@uw.edu.
 
@@ -28,14 +30,18 @@ Before answering 'yes,' review existing ontologies in the appropriate knowledge 
 
 ### Identifying existing ontologies
 
-The [DCMI Metadata Terms](http://dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/), [schema.org](https://schema.org/), and the [RDA Registry](https://www.rdaregistry.info/) are well-known and well-used sources for descriptive terms in general-purpose and information domains. However, a growing number of ontologies, schemas, and vocabularies are available online, and include terms to meet a huge variety of use cases in diverse knowledge domains. Along with web search engines, dedicated ontology-search sites such as [LOV](https://lov.linkeddata.es/dataset/lov/) and [Bartoc](https://bartoc.org/) can be used to search for ontologies and vocabularies in specific domains.
+The [DCMI Metadata Terms](http://dublincore.org/specifications/dublin-core/dcmi-terms/2020-01-20/), [schema.org](https://schema.org/), and the [RDA Registry](https://www.rdaregistry.info/) are well-known and well-used sources for descriptive terms in general-purpose and information domains. However, a growing number of ontologies, schemas, and vocabularies are available online, and include terms to meet a huge variety of use cases in diverse knowledge domains.
+
+Along with web search engines, dedicated ontology-search sites such as [LOV](https://lov.linkeddata.es/dataset/lov/) and [Bartoc](https://bartoc.org/) can be used to search for ontologies and vocabularies in specific domains.
 
 For more information about evaluating possible sources of terms to use in your data, consult the W3C publication [Best Practices for Publishing Linked Data](http://www.w3.org/TR/ld-bp/) section 6, [Standard Vocabularies](https://www.w3.org/TR/ld-bp/#VOCABULARIES). The **Vocabulary Checklist** provides a set of criteria for assessing linked-data vocabularies.
 
-> ## STEP \#3 [MODEL THE DATA](https://www.w3.org/TR/ld-bp/#MODEL):
+## STEP \#3 [MODEL THE DATA](https://www.w3.org/TR/ld-bp/#MODEL):
 > Modeling Linked Data involves representing data objects and how they are related in an application-independent way.
 
-Modeling for UW Libraries Semantic Web Data is, at this point, done according to resource type. Below are the minimum requirements for describing selected types of resources. More properties may be added as needed by any given project.
+Modeling for UW Libraries Semantic Web Data is, at this point, done according to resource type.
+
+Below are the minimum requirements for describing selected types of resources. More properties may be added as needed by any given project.
 
 ### 1. Minimal description of a class
 - The class must be assigned a persistent identifier
@@ -249,6 +255,13 @@ Following this, each term being considered for use in your data must be evaluate
 
 ## STEP \#8 [PROVIDE MACHINE ACCESS TO DATA](https://www.w3.org/TR/ld-bp/#MACHINE):
 > Provide various ways for search engines and other automated processes to access data using standard Web mechanisms.
+
+### publishing & management workflow
+UWLSWD currently provides access to data via file download, in RDF/XML, Turtle, N-Triples, and JSON-LD.
+
+The UWLSWD Publishinig & Management Workflow has been developed to produce these serializations and prepare resources for publishing.
+
+More information about this process and the workflow are available in [Steps for Creating and Updating UWLSWD Resources](02_resource_workflow) and [Serialization Workflow Details](03_workflow_details).
 
 ## STEP \#9 [ANNOUNCE NEW DATA SETS](https://www.w3.org/TR/ld-bp/#ANNOUNCE):
 > Remember to announce new data sets on an authoritative domain. Importantly, remember that as a Linked Open Data publisher, an implicit social contract is in effect.
