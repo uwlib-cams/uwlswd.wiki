@@ -257,7 +257,7 @@ Following this, each term being considered for use in your data must be evaluate
 > Provide various ways for search engines and other automated processes to access data using standard Web mechanisms.
 
 ### Publishing & management workflow
-UWLSWD currently provides access to data via file download, in RDF/XML, Turtle, N-Triples, and JSON-LD.
+University of Washington Libraries currently provides access to data via file download, in RDF/XML, Turtle, N-Triples, and JSON-LD.
 
 The UWLSWD Publishing & Management Workflow has been developed to produce these serializations and prepare resources for publishing.
 
