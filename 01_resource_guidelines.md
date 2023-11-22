@@ -16,10 +16,10 @@ The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C
 
 For further information please contact ries07@uw.edu.
 
-> ## STEP \#1 [PREPARE STAKEHOLDERS](https://www.w3.org/TR/ld-bp/#PREPARE):
+## STEP \#1 [PREPARE STAKEHOLDERS](https://www.w3.org/TR/ld-bp/#PREPARE):
 > Prepare stakeholders by explaining the process of creating and maintaining Linked Open Data.
 
-> ## STEP \#2 [SELECT A DATASET](https://www.w3.org/TR/ld-bp/#SELECT):
+## STEP \#2 [SELECT A DATASET](https://www.w3.org/TR/ld-bp/#SELECT):
 > Select a dataset that provides benefit to others for reuse.
 
 ### Creating new resources?
