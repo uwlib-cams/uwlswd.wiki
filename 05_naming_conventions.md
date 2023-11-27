@@ -1,5 +1,4 @@
 # Naming Conventions
-**🚧 DRAFT GUIDANCE 🚧**
 
 ## GitHub repositories
 Assign repository names as follows:  
@@ -24,12 +23,14 @@ sandwich_ontology/
     sandwich_ontology.ttl
 ```
 
-Name directories in a way which allows for identification of the resource serializations it contains. If desired, the [file-naming conventions below](#files) may be used to create directory names which mirror filenames (minus the file extension). If desired, a more brief directory name which still allows easy identification of the resource may be used.
+Name directories in a way which allows for identification of the resource serializations it contains.
 
-Directory names should adhere to these conventions:
-- LOWERCASE: all letters
-- USE: underscore (`_`) in place of internal whitespace
-- USE: only numbers and letters
+If desired, the [file-naming conventions below](#files) may be used to create directory names which mirror filenames (minus the file extension). A more brief directory name which still allows easy identification of the resource may also be used.
+
+**Directory names should adhere to these conventions:**
+- lowercase
+- underscore (`_`) in place of internal whitespace
+- only numbers and letters
 
 **Examples**  
 | repository | path to directory from repo root | contents |
@@ -39,13 +40,17 @@ Directory names should adhere to these conventions:
 | uwlswd_vocabs_marc_006_008 | 008/books_biography/ | books_biography.html<br/>books_biography.jsonld<br/>books_biography.nt<br/>books_biography.rdf<br/>books_biography.ttl |
 
 ## Files
-*For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.* Use an `@en` values if multilingual resource names are are available. Do not include version numbers in filenames.
+For each dataset, vocabulary, or concept scheme, etc., use the `dct:title` or other property value naming the resource to devise a file name.
 
-Create filenames as follows:
-- LOWERCASE: all letters
-- STRIP: apostrophe/single quote (`'`), double quote (`"`), colon (`:`), semicolon (`;`)
-- NORMALIZE whitespace, STRIP leading or trailing whitespace
-- REPLACE: internal whitespace with underscore (`_`)
+Use an `@en` values if multilingual resource names are are available.
+
+Do not include version numbers in filenames.
+
+**Filenames should adhere to these conventions:**
+- lowercase
+- no apostrophe/single quotes (`'`), double quotes (`"`), colons (`:`) or semicolons (`;`)
+- no leading or trailing whitespace
+- underscore (`_`) in place of internal whitespace
 
 **Examples**  
 | `dct:title` | file name |
