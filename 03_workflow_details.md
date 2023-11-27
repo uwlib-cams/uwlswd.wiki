@@ -14,7 +14,7 @@ This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uw
 Any missing values will output warnings to command line so that the RDF/XML can be corrected before the script is re-run.
 
   - Values required by the [DataCite schema](https://schema.datacite.org/) will be preceded with 'REQUIRED VALUE MISSING'.
-  - Errors related to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) will be preceded by 'WARNING'. These errors may result in missing required values. For details on agents.xml see [specifications and idiosyncrasies](#specifications-and-idiosyncrasies).
+  - Errors related to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml) will be preceded by 'WARNING'. These errors may result in missing required values. For details on agents.xml see [specifications and idiosyncrasies > agents.xml](#agentsxml).
   - Missing values that may be included in DataCite metadata but are not required will also be output to command line.
 
 
