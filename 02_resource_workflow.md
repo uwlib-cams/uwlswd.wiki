@@ -1,6 +1,4 @@
 # Steps for Creating and Updating UWLSWD Resources
-:file_folder::collision::hammer: UNDER CONSTRUCTION
-
 The UWLSWD Publishing & Management Workflow is set up to prepare data for publishing.
 
 This process includes generating DataCite metadata, formatting the RDF/XML file, producing Turtle, N-Triples, and JSON-LD serializations from the RDF/XML, generating HTML+RDFa serializations with embedded Schema.org data, and adding metadata to describe these formats within the different serializations.

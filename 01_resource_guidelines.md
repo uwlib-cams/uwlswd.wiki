@@ -1,6 +1,3 @@
-\[ &#x1f6a7; SEE [WORKING DOCUMENT](https://docs.google.com/document/d/1XfCaFCGwUf8fjviVVl3lxG31bZ-FLftYB766UKL10K4/edit?usp=sharing) TO SUGGEST CHANGES\*\]  
-\* *UW NetID access*
-
 # Guidelines for Creating and Modeling New Resources
 
 This wiki page is intended to provide guidance for Libraries’ stakeholders considering creation and publication of new datasets or vocabularies as part of UWLSWD. This guidance is based largely upon the following publication:
