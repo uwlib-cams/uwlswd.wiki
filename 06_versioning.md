@@ -11,7 +11,9 @@ Version numbers are assigned based on the SchemaVer â€˜schema versioning notionâ
 
 *The following is adapted from the [SchemaVer](https://docs.snowplow.io/docs/pipeline-components-and-applications/iglu/common-architecture/schemaver/) page.*
 
-UWLSWD version numbers start at 1-0-0 and are assigned as follows: **MODEL-REVISION-ADDITION**
+UWLSWD version numbers start at 1-0-0 and are assigned as follows:
+
+**MODEL-REVISION-ADDITION**
 - **MODEL** when we make a breaking change which will prevent interaction with any historical data
 - **REVISION** when we introduce a change which may prevent interaction with some historical data
 - **ADDITION** when we make a change that is compatible with all historical data
