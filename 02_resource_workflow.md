@@ -1,4 +1,6 @@
 # Steps for Creating and Updating UWLSWD Resources
+:file_folder::collision::hammer: UNDER CONSTRUCTION
+
 The UWLSWD Publishing & Management Workflow is set up to prepare data for publishing.
 
 This process includes generating DataCite metadata, formatting the RDF/XML file, producing Turtle, N-Triples, and JSON-LD serializations from the RDF/XML, generating HTML+RDFa serializations with embedded Schema.org data, and adding metadata to describe these formats within the different serializations.
@@ -68,7 +70,8 @@ If the serialization workflow is being used to update or move a resource, the fo
 
 **For new resources, first generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.*
 
-Run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI
+Run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI.
+This script can process a single RDF file or a directory containing multiple RDF files and folders.
 
 To run the script, you will need:
 1. the terminal open in the top-level UWLSWD folder
@@ -88,6 +91,7 @@ The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named
 ## 3. Run main.py to serialize data
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
+This script can process a single RDF file or a directory containing multiple RDF files and folders.
 
 [More details about main.py](03_workflow_details#mainpy) are available in Workflow Details.
 
@@ -126,7 +130,7 @@ Once this is confirmed, you will be prompted to enter:
    For example: '11.1', '11.4', etc.
    >
    ```
-3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize
+3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize.
   ```
    Enter the path of the folder or file relative to the working directory.
      The file must have the extenstion ".rdf",
