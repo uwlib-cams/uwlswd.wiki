@@ -1,37 +1,15 @@
 # Serialization Workflow Details
-:page_facing_up::pencil2: DRAFT
 
-# Dependencies
-*[Installing Python packages](https://packaging.python.org/en/latest/tutorials/installing-packages/) may require* `pip` *in place of* `pip3` *for some systems*  
-- [Python](https://www.python.org/downloads/) for Windows or WSL (recommend v3.8 or above)
-- [`lxml.etree`](https://lxml.de/installation.html#installation)
-  - `$ pip3 install lxml`
-- [RDFLib](https://rdflib.readthedocs.io/en/stable/gettingstarted.html)
-  - `$ pip3 install rdflib`
-- Java
-  - Windows: [download Java](https://www.java.com/en/download/) and ensure PATH is set up correctly
-  - WSL: `$ sudo apt install openjdk-11-jre-headless`
-- Saxon processor from [Saxonica](https://www.saxonica.com/welcome/welcome.xml)
-  - For further documentation: [Getting started with SaxonJ](https://www.saxonica.com/html/documentation11/about/gettingstarted/gettingstartedjava.html)
-  - The free Saxon-HE (Home Edition) is available for download from GitHub - see Saxonica/[Saxon-HE](https://github.com/Saxonica/Saxon-HE/) > [releases](https://github.com/Saxonica/Saxon-HE/releases)
-  - The Saxon-HE repository README file provides information about current Saxon releases; we run sinopia_maps and map_storage stylesheets using version 11.5 or higher.
-- Create `saxon11` folder in Windows or WSL and extract `SaxonHE11.5J.zip` to folder
-  - Take note of the full directory path to this `saxon11` folder
-- Test: `$ java -cp {path_to_directory}/saxon-he-{saxon_version}.jar net.sf.saxon.Query -t -qs:"current-date()"` and confirm output appears similar to the following:
-```
-SaxonJ-HE 11.5 from Saxonica
-Java version 11.0.20.1
-Analyzing query from {current-date()}
-Analysis time: 378.7204 milliseconds
-<?xml version="1.0" encoding="UTF-8"?>2023-09-20-07:00Execution time: 64.2685ms
-Memory used: 11Mb
-```
+# Set up
+Details on file setup and dependencies are available in Steps for creating and updating UWLSWD resources > [Setting up](02_resource_workflow#0-setting-up)
 
 # DataCite metadata generation
 
-DataCite metadata can be generated from a resource's RDF/XML serialization if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme) using [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py).
+DataCite metadata can be generated from a resource's RDF/XML serialization if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme), using [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py).
 
-This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl), and can process a single RDF file or a folder containing multiple RDF files.
+A mapping of RDF/XML elements to their corresponding DataCite elements is available in [rdfxml-datacite-schema.csv](https://github.com/uwlib-cams/uwlswd/blob/main/rdfxml-datacite-schema.csv).
+
+This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl), and can process a single RDF file or a directory containing multiple RDF files and folders.
 
 Any missing values will output warnings to command line so that the RDF/XML can be corrected before the script is re-run.
 
@@ -41,8 +19,9 @@ Any missing values will output warnings to command line so that the RDF/XML can 
 
 
 [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl) can also be run from the top-level UWLSWD folder in command line to process a single RDF/XML file:
-
-  `java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl`
+```
+  $ java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl
+```
 
 # UWLSWD serialization
 
@@ -56,13 +35,13 @@ The UWLSWD serialization workflow takes a resource in RDF/XML and:
 
 ## `main.py`
 
-[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) can process and serialize one RDF file, or be fed a directory that contains multiple RDF files. If it is the latter, the script will iterate through all RDF files within the directory (including those in folders contained within the directory) to format the RDF file, and to produce the Turtle, N-Triple, JSON-LD, and HTML+RDFa serializations, which will be stored in the same location as the input RDF file.
+[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) can process and serialize one RDF file, or be fed a directory that contains multiple RDF files. If it is the latter, the script will iterate through all RDF files within the directory (including those in folders contained within the directory) to format the RDF file, and to produce the Turtle, N-Triples, JSON-LD, and HTML+RDFa serializations, which will be stored in the same location as the input RDF file.
 
 The script:
 - Uses RDFLib to process the RDF/XML file and save it in the RDFLib style
-- Runs serialize.py to produce Turtle, N-Triple, and JSON serializations
-- Uses Saxon to call the HTML + RDFa stylesheets to produce the human-readable serialization
-- Optionally, runs `fancify_HTML()` to produce a web-page with multiple visualizations of the data
+- Runs [serialize.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/serialize.py) to produce Turtle, N-Triples, and JSON serializations
+- Uses Saxon to call the HTML+RDFa stylesheets to produce the human-readable serialization
+- Optionally, runs `fancify_HTML()` to produce a webpage with multiple visualizations of the data
 
 ## `serialize.py`
 [serialize.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/serialize.py):
@@ -73,12 +52,15 @@ The script:
 *NOTE: serialize.py can be run with any of the above formats as input, currently main.py only accepts RDF/XML*
 
 ## HTML + RDFa stylesheets
-*NOTE: there are currently two workflows that use seperate XSL sheets*
+*NOTE: there are currently two workflows that use seperate XSL sheets:*
 
 - *for old resources - rdf2htmlrdfa-plusdc.xsl includes datacite2schemaorg.xsl to generate Schema.org markup from the DataCite XML files*
-- *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl includes rdf2schemaorg.xsl*
+- *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl includes rdf2schemaorg.xsl
+- *Users are prompted to select which workflow to use at the start of running main.py.*
 
-XSLT stylesheets are used to generate the HTML+RDFa serialization from RDF/XML.Users are prompted to select which workflow to use at the start of running main.py.
+XSLT stylesheets are used to generate the HTML+RDFa serialization with Schema.org metadata from RDF/XML.
+
+A mapping of RDF/XML elements to their corresponding DataCite and Schema.org elements is available in [rdfxml-datacite-schema.csv](https://github.com/uwlib-cams/uwlswd/blob/main/rdfxml-datacite-schema.csv).
 
 UWLSWD's HTML+RDFa pages were created with accessibility in mind, using [UW's IT Accessibility Checklist](https://www.washington.edu/accesstech/checklist/), alongside [WebAIM's Web Accessibility Evaluation Tool](https://wave.webaim.org/) and W3C's [HTML Validator Tool](https://validator.w3.org/).
 
@@ -88,13 +70,13 @@ This includes:
 - adding the title and description of the dataset or vocabulary at the top of the HTML page
 - calling the rdf2schemaorg template from [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) which generates schema.org metadata from the RDF/XML file
 - adding the appropriate dct:format triple and the dct:hasFormat triple containing the link to the RDF/XML file as a node within the input file's data
-- passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object including embedded RDFa
+- passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object with embedded RDFa
 
 ### `rdf2schemaorg.xsl`
-[rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `script` element in the HTML + RDFa serialization of the resource.
+[rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `<script>` element in the HTML+RDFa serialization of the resource.
 
 ### `rdf2htmlrdfa-plusdc.xsl`
-[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML + RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using a corresponding DataCite metadata file located in uwlswd/DataCite/, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
+[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML+RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using a corresponding DataCite metadata file located in uwlswd/DataCite/, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
 
 ### `datacite2schemaorg.xsl`
 [datacite2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/datacite2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
@@ -108,7 +90,7 @@ This includes:
 main.py includes an option to run `fancify_HTML()` (located in [fancyhtml.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/fancyhtml.py)) once the HTML+RDFa has been generated by the XSL scripts.
 
 This function uses the lxml.etree library to parse the HTML file and adjust the formatting and content.
-It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triple, and JSON-LD formats within the page, with download links beside each visualization.
+It produces an HTML page that contains all of the same information, along with tabs that show the RDF/XML, Turtle, N-Triples, and JSON-LD formats within the page, with download links beside each visualization.
 
 ![fancy1.png](images/fancy1.png)
 
@@ -121,17 +103,17 @@ Using `fancify_HTML()` is completely optional.
 ### Finding the resource DOI
 To access the basic information for the resource, the scripts need to identify which `rdf:Description` element describes the whole resource.
 
-Currently, this is done 2 ways.
+Currently, this is done 2 ways:
 
-- In XSL, the scripts search for the `rdf:Description/@rdf:about` that starts with `https://doi.org` and does not contain `#`:
+**In XSL**, the scripts search for the `rdf:Description/@rdf:about` that starts with `https://doi.org` and does not contain `#`:
 
 ```xsl
 ./rdf:RDF/rdf:Description[not(contains(@rdf:about, '#')) and starts-with(@rdf:about, 'https://doi.org')]
 ```
 
-This meets the current standard of using a DOI without a `#` to identify a top-level resource, with resources described within this resource identified with `https://doi.org/top-level-resource#resource-described`. Testing that the identifier starts with `https://doi.org` ensures that the script does not mis-identify an `rdf:Description` describing a blank node, which also would not contain a `#`.
+This meets the current standard of using a DOI without `#` to identify a top-level resource, while resources described within this resource are identified with `https://doi.org/top-level-resource#resource-described`. Testing that the identifier starts with `https://doi.org` ensures that the script does not mis-identify an `rdf:Description` describing a blank node, which also would not contain `#`.
 
-- In `serialize.py`, the `get_doi()` function uses RDFLib to find the triple where rdf:type has the object `http://www.w3.org/2004/02/skos/core#ConceptScheme` or `http://rdfs.org/ns/void#Dataset`, which are currently the resource types used within UWLSWD resources:
+**In `serialize.py`**, the `get_doi()` function uses RDFLib to find the triple where rdf:type has the object `http://www.w3.org/2004/02/skos/core#ConceptScheme` or `http://rdfs.org/ns/void#Dataset`, which are currently the resource types used within UWLSWD resources:
 
 ```py
 for s, p, o in graph.triples((None, rdflib.URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"), None)):
@@ -149,7 +131,7 @@ First, the file extension '.rdf' is removed from the input file path:
 file_path_noext = file_path.replace(".rdf", "")
 ```
 
-This is concatenated with "https://uwlib-cams.github.io/", which also removes the command line ../ which accesses a parent directory, and replaces back-slashes with forward-slashes:
+This is concatenated with "https://uwlib-cams.github.io/", while also removing the command line ../ which accesses a parent directory, and replacing back-slashes with forward-slashes:
 
 ```py
 uri_path = "https://uwlib-cams.github.io/" + file_path_noext.replace("../", "").replace("\\", "/")
@@ -173,6 +155,6 @@ Example input file paths:
 
 UWLSWD Guidelines prefer IRI values for identifying creators, publishers, and contributors. However, the DataCite schema requires literal values. To accommodate this, all agents that appear in UWLSWD resources must be added to [agents.xml](https://github.com/uwlib-cams/uwlswd/blob/main/xml/agents.xml), where each agent element has the optional subelements of `schema:name` and `schema:sameAs` to describe the agent.
 
-[rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl) uses agents.xml to match agent IRIs from the RDF/XML with `schema:sameAs` and retrieve the correlating `schema:name` to output to the DataCite metadata. If the agent IRI does not have a correlated literal, the agent can not be represented in the DataCite metadata.
+[rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl) uses agents.xml to match agent IRIs from the RDF/XML with `schema:sameAs` and retrieve the correlating `schema:name` to output to the DataCite metadata. If the agent IRI does not have a correlating literal value, the agent can not be represented in the DataCite metadata.
 
 [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) also uses agents.xml to describe each agent.
