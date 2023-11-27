@@ -67,60 +67,35 @@ If the serialization workflow is being used to update or move a resource, the fo
 
 
 ## 2. Generate and upload DataCite metadata
-### New resources
-1. Generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.
-2. Run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI
+
+**For new resources, first generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.*
+
+Run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI
 
 To run the script, you will need:
 1. the terminal open in the top-level UWLSWD folder
 2. the full directory path to the Saxon HE .jar file
 3. the Saxon HE version number
-4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from
+4. The relative directory path to the RDF/XML file(s) you want to generate metadata from
 
 Run the script in the top-level folder to generate the DataCite metadata:
 
-    `$ python3 py/datacite_metadata.py`
+    $ python3 py/datacite_metadata.py
 
-If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
-If this occurs, update the RDF/XML as necessary and run the script again.
-
-The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named for the last segment of the resource DOI. See Naming conventions > [DOI metadata file names](https://github.com/uwlib-cams/uwlswd/wiki/05_naming_conventions#doi-metadata-file-names) for further information.
-
-
-### Updated resources
-**If the RDF/XML meets current minimal requirements, run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI.**
-
-To run the script, you will need:
-1. the terminal open in the top-level UWLSWD folder
-2. the full directory path to the Saxon HE .jar file
-3. the Saxon HE version number
-4. The relative directory path to the RDF/XML file (or directory containing multiple RDF files) you want to generate metadata from
-
-Run the script in the top-level folder to generate the DataCite metadata:
-
-    `$ python3 py/datacite_metadata.py`
-
-If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print those within command line.
-If this occurs, update the RDF/XML as necessary and run the script again.
+If any elements required by the DataCite schema are missing in the RDF/XML file, the script will print warnings within command line.
+If this occurs, update the RDF/XML as necessary, ensuring all 'required value' warnings are accounted for, and run the script again.
 
 The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named for the last segment of the resource DOI. See Naming conventions > [DOI metadata file names](https://github.com/uwlib-cams/uwlswd/wiki/05_naming_conventions#doi-metadata-file-names) for further information.
-
-**If the RDF/XML is an older resource and does not meet current minimal requirements, changes to DataCite metadata must be made manually.**
-
-This may include:
-  - removing the version from DataCite metadata
-  - updating formats/format to 'text/html'
-  - Ensuring title and description values match the RDF/XML `dct:title` and `dct:description` values
 
 ## 3. Run main.py to serialize data
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
 
-[More details about main.py](03_workflow_details#mainpy) are available in [Workflow Details](03_workflow_details).
+[More details about main.py](03_workflow_details#mainpy) are available in Workflow Details.
 
 ### Running the script
 
-**Run main.py from the UWLSWD top-level folder**
+Run main.py from the UWLSWD top-level folder.
 
 *Running scripts with certain Python versions may require* `python` *in place of* `python3` *for some systems*  
 
@@ -178,13 +153,16 @@ More information is available in [workflow details](03_workflow_details#html--rd
 
 ## 4. Upload to GitHub
 
-Upload the RDF/XML, Turtle, N-Triples, JSON-LD, and HTML+RDFa files to GitHub.
-Push the updated DataCite metadata file to GitHub.
+1. Complete final checks:
+   1. Ensure `dct:hasFormat` values in the RDF/XML serialization (and thus all the additional serializations) have the correct values and dereference properly.
+   2. Ensure that the `<link>` elements in the HTML head have the correct values and dereference properly.  
+2. Upload the RDF/XML, Turtle, N-Triples, JSON-LD, and HTML+RDFa files to GitHub.
+3. If changes have been made to the DataCite metadata, push the updated DataCite metadata file to GitHub.
 
 For naming and storage guidelines, see [naming conventions](05_naming_conventions).
 
-## 5. Complete DOI registration
+## 5. Complete DOI registration or update
 
-1. Ensure `dct:hasFormat` values in the RDF/XML serialization (and thus all the additional serializations) have the correct values and dereference properly.
-2. Ensure that the `<link>` elements in the HTML head have the correct values and dereference properly.
-3. Complete the DOI registration and ensure that the DOI dereferences to the correct URL.
+Complete the DOI registration and ensure that the DOI dereferences to the correct URL.
+
+If you do not have DataCite access, [submit an issue request to update the DOI](https://github.com/uwlib-cams/uwlswd/issues/new?assignees=gerontakos%2Cbriesenberg07%2Ccspayne&labels=DOI%2FDataCite&projects=&template=datacite-update-issue.yml&title=requesting+DOI+update).
