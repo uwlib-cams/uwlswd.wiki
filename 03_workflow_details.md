@@ -52,11 +52,6 @@ The script:
 *NOTE: serialize.py can be run with any of the above formats as input, currently main.py only accepts RDF/XML*
 
 ## HTML + RDFa stylesheets
-*NOTE: there are currently two workflows that use seperate XSL sheets:*
-
-- *for old resources - rdf2htmlrdfa-plusdc.xsl includes datacite2schemaorg.xsl to generate Schema.org markup from the DataCite XML files*
-- *for resources that meet current minimal description requirements - rdf2htmlrdfa.xsl includes rdf2schemaorg.xsl
-- *Users are prompted to select which workflow to use at the start of running main.py.*
 
 XSLT stylesheets are used to generate the HTML+RDFa serialization with Schema.org metadata from RDF/XML.
 
@@ -70,16 +65,10 @@ This includes:
 - adding the title and description of the dataset or vocabulary at the top of the HTML page
 - calling the rdf2schemaorg template from [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) which generates schema.org metadata from the RDF/XML file
 - adding the appropriate dct:format triple and the dct:hasFormat triple containing the link to the RDF/XML file as a node within the input file's data
-- passing all file data to the rdf2rdfa-table.xsl templates, which produce a table of each triple's subject, predicate and object with embedded RDFa
+- passing all file data to the [rdf2rdfa-table.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2rdfa-table.xsl) templates, which produce a table of each triple's subject, predicate and object with embedded RDFa
 
 ### `rdf2schemaorg.xsl`
 [rdf2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2schemaorg.xsl) iterates through the `rdf:Description` element that describes the resource and produces Schema.org data from these triples in JSON-LD format within a `<script>` element in the HTML+RDFa serialization of the resource.
-
-### `rdf2htmlrdfa-plusdc.xsl`
-[rdf2htmlrdfa-plusdc.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2htmlrdfa-plusdc.xsl) can be used to produce the HTML+RDFa serialization of a resource when the resource may not meet current [UWLSWD Minimal Description Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme). In this case, Schema.org markup is generated using a corresponding DataCite metadata file located in uwlswd/DataCite/, as some key elements mapped to Schema.org Dataset properties may not be present within the resource's RDF/XML file.
-
-### `datacite2schemaorg.xsl`
-[datacite2schemaorg.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/datacite2schemaorg.xsl) functions very similarly to rdf2schemaorg.xsl, but maps elements from a resource's DataCite metadata file to Schema.org properties instead of using the resource's RDF/XML file.
 
 ### `rdf2rdfa-table.xsl`
 

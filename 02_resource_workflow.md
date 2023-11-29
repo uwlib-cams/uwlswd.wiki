@@ -136,17 +136,8 @@ Once this is confirmed, you will be prompted to enter:
      For example: ../uwlswd_vocabs or ../uwlswd_vocabs/linked_data_platforms.rdf
      >
   ```
-4. How to generate Schema.org metadata.
-  ```
-   Generate schema.org data from rdf/xml?
-   If no, schema.org data will be generated using the DataCite metadata file located in UWLSWD/DataCite.
-       (yes/no) >
-   ```
-   - To generate this data from the RDF/XML, enter yes to this prompt.
-   - If you enter no, this data will be generated from the resource's DataCite metadata XML file, which must be located in uwlswd/DataCite/.
-More information is available in [workflow details](03_workflow_details#html--rdfa-stylesheets)
 
-5. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see Workflow Details > [fancyhtml.py](03_workflow_details#fancyhtmlpy) for more information)
+4. Whether to produce a simple HTML+RDFa file or run `fancify_HTML()` to produce an HTML+RDFa file that visualizes each serialization alongside the RDFa table (see Workflow Details > [fancyhtml.py](03_workflow_details#fancyhtmlpy) for more information)
   ```
    Generate fancier HTML pages? (yes/no) >
   ```
