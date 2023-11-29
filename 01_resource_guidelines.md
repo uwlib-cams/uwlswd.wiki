@@ -216,6 +216,11 @@ Below are the minimum requirements for describing selected types of resources. M
 
 ## STEP \#6 [USE STANDARD VOCABULARIES](https://www.w3.org/TR/ld-bp/#VOCABULARIES):
 > Describe objects with previously defined vocabularies whenever possible. Extend standard vocabularies where necessary, and create vocabularies (only when required) that follow best practices whenever possible.
+>
+### Prefixes and Namespaces
+UWLSWD maintains [prefixes.csv](https://github.com/uwlib-cams/uwlswd/blob/main/dctap/prefixes.csv), which documents the preferred prefixes for common namespaces used in UWLSWD resources.
+
+Of particular note, we use [http**s**//schema.org/](https://schema.org/), not http://schema.org/.
 
 ### Evaluating and using existing terms
 
