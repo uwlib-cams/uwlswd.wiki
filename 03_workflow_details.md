@@ -1,15 +1,15 @@
 # Serialization Workflow Details
 
-# Set up
+## Set up
 Details on file setup and dependencies are available in Steps for creating and updating UWLSWD resources > [Setting up](02_resource_workflow#0-setting-up)
 
-# DataCite metadata generation
+## DataCite metadata generation
 
 DataCite metadata can be generated from a resource's RDF/XML serialization if it meets the [UWLSWD Guidelines](01_resource_guidelines#4-minimal-description-of-a-concept-scheme), using [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py).
 
 A mapping of RDF/XML elements to their corresponding DataCite elements is available in [rdfxml-datacite-schema.csv](https://github.com/uwlib-cams/uwlswd/blob/main/rdfxml-datacite-schema.csv).
 
-This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl), and can process a single RDF file or a directory containing multiple RDF files and folders.
+This Python script calls the XSL script [rdf2datacite.xsl](https://github.com/uwlib-cams/uwlswd/blob/main/xsl/rdf2datacite.xsl), and can process a single RDF/XML file or a directory containing multiple RDF/XML files and folders.
 
 Any missing values will output warnings to command line so that the RDF/XML can be corrected before the script is re-run.
 
@@ -23,7 +23,7 @@ Any missing values will output warnings to command line so that the RDF/XML can 
   $ java -cp {saxon directory}/saxon-he-{saxon version}.jar net.sf.saxon.Transform -s:{location of RDF/XML file} -xsl:xsl/rdf2datacite.xsl
 ```
 
-# UWLSWD serialization
+## UWLSWD serialization
 
 The UWLSWD serialization workflow takes a resource in RDF/XML and:
 
@@ -33,7 +33,7 @@ The UWLSWD serialization workflow takes a resource in RDF/XML and:
 - ensures each serialization (including the original RDF/XML) has the correct dct:format and dct:hasFormat triples
 - optionally, [adds representations of each serialization as tabs on the HTML page](#fancyhtmlpy)
 
-## `main.py`
+### `main.py`
 
 [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) can process and serialize one RDF file, or be fed a directory that contains multiple RDF files. If it is the latter, the script will iterate through all RDF files within the directory (including those in folders contained within the directory) to format the RDF file, and to produce the Turtle, N-Triples, JSON-LD, and HTML+RDFa serializations, which will be stored in the same location as the input RDF file.
 
@@ -43,7 +43,7 @@ The script:
 - Uses Saxon to call the HTML+RDFa stylesheets to produce the human-readable serialization
 - Optionally, runs `fancify_HTML()` to produce a webpage with multiple visualizations of the data
 
-## `serialize.py`
+### `serialize.py`
 [serialize.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/serialize.py):
 - Uses RDFLib to produce Turtle, N-Triple, and JSON serializations from the RDF/XML input
 - Adds the appropriate dct:format and dct:hasFormat triples to each serialization
@@ -51,7 +51,7 @@ The script:
 
 *NOTE: serialize.py can be run with any of the above formats as input, currently main.py only accepts RDF/XML*
 
-## HTML + RDFa stylesheets
+### HTML + RDFa stylesheets
 
 XSLT stylesheets are used to generate the HTML+RDFa serialization with Schema.org metadata from RDF/XML.
 
