@@ -1,9 +1,13 @@
 # Steps for Creating and Updating UWLSWD Resources
 The UWLSWD Publishing & Management Workflow is set up to prepare data for publishing.
 
-This process includes generating DataCite metadata, formatting the RDF/XML file, producing Turtle, N-Triples, and JSON-LD serializations from the RDF/XML, generating HTML+RDFa serializations with embedded Schema.org data, and adding metadata to describe these formats within the different serializations.
+This process includes generating DataCite metadata, formatting the RDF/XML file, producing Turtle, N-Triples, and JSON-LD serializations from the RDF/XML, generating an HTML+RDFa serialization with embedded Schema.org data, and adding metadata to describe these formats within the different serializations.
 
 ## 0. Setting up
+
+### Creating a repository branch
+If you are creating or editing a resource within an already existing GitHub repository, you will need to create a branch in the repository to make your changes in.  
+GitHub docs has a page on [creating and deleting branches within your repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository) with instructions on how to do so, and you can ask a UWLSWD repository administrator for assistance.
 
 ### Local repositories
 You'll need to clone the UWLSWD repository, along with the repository containing the RDF/XML file(s) that will be processed.
@@ -15,7 +19,16 @@ The RDF/XML file(s) can be in subfolders within the repository, but the reposito
   | --- [uwlswd repository]
   | ...
 ```
-This allows the serialization script to generate the correct GitHub pages URIs for the resource, see Workflow Details > [Generating GitHub Pages URIs](03_workflow_details#generating-github-pages-uris) for more information on this process.
+This allows the serialization script to generate the correct GitHub Pages URIs for the resource, see Workflow Details > [Generating GitHub Pages URIs](03_workflow_details#generating-github-pages-uris) for more information on this process.
+
+
+**Ensure that you are making your changes in the newly created branch and not the main repository branch.**
+
+
+In command line,`$ git branch -v -a` allows you to view all local and remote branches, while `$ git switch [branch name]` will allow you to switch to the branch you want to work in.
+
+
+In GitHub Desktop, you can select the branch you want to work in from the top menu bar.
 
 ### Dependencies
 The following packages and libraries are required to run this workflow:
@@ -51,20 +64,24 @@ Memory used: 11Mb
 ## 1. Create or update resources
 
 ### New resources
-You will need this resource serialized as RDF/XML to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML+RDFa file and a DataCite XML metadata file that will be uploaded to DataCite.
+You will need this resource serialized as RDF/XML to generate Turtle, N-Triple, and JSON serializations along with a human-readable HTML+RDFa file and a DataCite XML metadata file, which will be uploaded to DataCite and stored in the uwlswd repository.
 
 Per our [versioning guidelines](06_versioning#assigning-and-interpreting-uwlswd-version-numbers), new resources are assigned an initial version of 1-0-0.
 
 See [guidelines for creating and modeling new resources](01_resource_guidelines) and specifically [minimal required descriptions](01_resource_guidelines#step-3-model-the-data) for further details on creating resources, and Naming Conventions > [files](05_naming_conventions#files) and [file extensions](05_naming_conventions#file-extensions) for additional information about file management.
 
 ### Updated resources
-If the serialization workflow is being used to update or move a resource, the following steps may need to be completed before running main.py:
+If the serialization workflow is being used to update and/or move a resource, the following steps may need to be completed before running main.py:
 1. Prepare an updated RDF/XML serialization of the resource.
 2. Increment the `schema:version` number in the RDF/XML - see [further information about versioning](06_versioning#assigning-and-interpreting-uwlswd-version-numbers).
 3. If the resource is being moved, remove the `dct:hasFormat` triples that contain the old location. `dct:hasFormat` triples with the updated URI do not need to be added to the RDF/XML. If they are not already in the RDF/XML, the `serialize()` function will add them.
 
 
-## 2. Generate and upload DataCite metadata
+## 2. Commit and push changes to the working file (RDF/XML)
+
+Once changes have been made to the resource, commit and push these changes before proceeding to the following steps. This ensures that there is a record of the specific changes that were made to the resource.
+
+## 3. Generate and upload DataCite metadata
 
 **For new resources, first generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.*
 
@@ -86,9 +103,9 @@ If this occurs, update the RDF/XML as necessary, ensuring all 'required value' w
 
 The generated DataCite metadata file will be saved in uwlswd/DataCite/ and named for the last segment of the resource DOI. See Naming conventions > [DOI metadata file names](https://github.com/uwlib-cams/uwlswd/wiki/05_naming_conventions#doi-metadata-file-names) for further information.
 
-## 3. Run main.py to serialize data
+## 4. Run main.py to serialize data
 
-[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON, and HTML + RDFa serializations of the data.
+[main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py) (located in uwlswd/py) initiates the serialization process. Run main.py locally to produce the Turtle, N-Triple, JSON-LD, and HTML + RDFa serializations of the data.
 This script can process a single RDF file or a directory containing multiple RDF files and folders.
 
 [More details about main.py](03_workflow_details#mainpy) are available in Workflow Details.
@@ -142,17 +159,19 @@ Once this is confirmed, you will be prompted to enter:
    Generate fancier HTML pages? (yes/no) >
   ```
 
-## 4. Upload to GitHub
+## 5. Commit and push new or updated serializations, make and merge pull request
 
 1. Complete final checks:
    1. Ensure `dct:hasFormat` values in the RDF/XML serialization (and thus all the additional serializations) have the correct values and dereference properly.
    2. Ensure that the `<link>` elements in the HTML head have the correct values and dereference properly.  
-2. Upload the RDF/XML, Turtle, N-Triples, JSON-LD, and HTML+RDFa files to GitHub.
-3. If changes have been made to the DataCite metadata, push the updated DataCite metadata file to GitHub.
+2. Commit and push the RDF/XML, Turtle, N-Triples, JSON-LD, and HTML+RDFa files to your working GitHub branch.
+3. Make a pull request. The UWLSWD team can use this pull request to review and approve the changes that were made.
+4. Once the pull request has been reviewed, merge the pull request and delete the remote and local branches.  
+5. If changes have been made to the DataCite metadata, push the updated DataCite metadata file to GitHub.
 
 For naming and storage guidelines, see [naming conventions](05_naming_conventions).
 
-## 5. Complete DOI registration or update
+## 6. Complete DOI registration or update
 
 Complete the DOI registration and ensure that the DOI dereferences to the correct URL.
 
