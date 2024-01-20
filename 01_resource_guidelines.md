@@ -64,11 +64,11 @@ Below are the minimum requirements for describing selected types of resources. M
     - rdfs:isDefinedBy
         - Value must be the web document containing the property definition
     - rdfs:label
-      - Value is a Literal; add a language tag
-      - rdfs:comment
-    - Value is a description of the property
-       - rdfs:subPropertyOf\*
-    - \* *Required if the class is a subproperty of another property*
+        - Value is a Literal; add a language tag
+    - rdfs:comment
+        - Value is a description of the property
+    - rdfs:subPropertyOf\*
+        - \* *Required if the class is a subproperty of another property*
 
 ### 3. Minimal description of a concept
 - The following elements are required:
