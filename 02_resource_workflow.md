@@ -5,10 +5,6 @@ This process includes generating DataCite metadata, formatting the RDF/XML file,
 
 ## 0. Setting up
 
-### Creating a repository branch
-If you are creating or editing a resource within an already existing GitHub repository, you will need to create a branch in the repository to make your changes in.  
-GitHub docs has a page on [creating and deleting branches within your repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository) with instructions on how to do so, and you can ask a UWLSWD repository administrator for assistance.
-
 ### Local repositories
 You'll need to clone the UWLSWD repository, along with the repository containing the RDF/XML file(s) that will be processed.
 The RDF/XML file(s) can be in subfolders within the repository, but the repository folder and the UWLSWD repository folder should be stored at the same location in your file system. That is, they must both be placed in the same folder, at the same level in the file-system hierarchy:
@@ -21,14 +17,22 @@ The RDF/XML file(s) can be in subfolders within the repository, but the reposito
 ```
 This allows the serialization script to generate the correct GitHub Pages URIs for the resource, see Workflow Details > [Generating GitHub Pages URIs](03_workflow_details#generating-github-pages-uris) for more information on this process.
 
+### If updating a published resource\*, create a branch
+If you are changing data in a vocabulary, dataset, or other resource which has already been published\*, create a branch in the resource's repository to make your changes. This will allow for careful review of changes before these become visible in published data\*\*.
 
-**Ensure that you are making your changes in the newly created branch and not the main repository branch.**
+- **Let the UWLSWD team know [which UWLSWD repository](https://github.com/orgs/uwlib-cams/teams/uwlswd/repositories) you are creating a branch in**
+- **Pull changes before branching**
+- **Create a meaningful branch name (for example, `add_skos_definitions`)**
 
+See GitHub docs [Creating and deleting branches within your repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository) for additional information about creating a branch. Ask a UWLSWD repository administrator if you have any questions about creating a branch. 
 
-In command line,`$ git branch -v -a` allows you to view all local and remote branches, while `$ git switch [branch name]` will allow you to switch to the branch you want to work in.
+**If updating a published\* resource, ensure that you are committing changes to a branch for the work, and not the main branch.**
 
+In command line,`$ git branch -v -a` allows you to view all local and remote branches, while `$ git switch [branch name]` will allow you to switch to the branch you want to work in. In GitHub Desktop, you can select the branch you want to work in from the top menu bar.
 
-In GitHub Desktop, you can select the branch you want to work in from the top menu bar.
+\* *That is, if the DOI for the target vocabulary, dataset, or other resource has been registered, is findable, and points to a UWLSWD URL (this will be a URL beginning with `https://uwlib-cams.github.io/`, for example, `https://uwlib-cams.github.io/uwlswd_ngl/newspaper_genre_list.html`.)*
+
+\*\* *GitHub pages publishes from the `main` branch of UWLSWD repositories.*
 
 ### Dependencies
 The following packages and libraries are required to run this workflow:
@@ -133,7 +137,7 @@ First you must confirm that the terminal is open in the UWLSWD top-level directo
 
 Once this is confirmed, you will be prompted to enter:
 
-1. The full directory path to where the Saxon HE .jar file is stored
+1. The full directory path\* to where the Saxon HE .jar file is stored
   ```
    Enter the full directory path to where your Saxon HE .jar file is stored
    For example: ~/saxon, c:/Users/cpayn/saxon11, etc.
@@ -145,7 +149,7 @@ Once this is confirmed, you will be prompted to enter:
    For example: '11.1', '11.4', etc.
    >
    ```
-3. The relative directory path to the RDF file (or directory containing multiple RDF files) for the script to serialize.
+3. The relative directory path\* to the RDF file (or directory containing multiple RDF files) for the script to serialize.
   ```
    Enter the path of the folder or file relative to the working directory.
      The file must have the extenstion ".rdf",
@@ -159,19 +163,38 @@ Once this is confirmed, you will be prompted to enter:
    Generate fancier HTML pages? (yes/no) >
   ```
 
-## 5. Commit and push new or updated serializations, make and merge pull request
+\* *Copying and pasting file paths to the terminal can cause problems when running [main.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/main.py)!*
+
+## 5. Commit and push new or updated serializations
 
 1. Complete final checks:
    1. Ensure `dct:hasFormat` values in the RDF/XML serialization (and thus all the additional serializations) have the correct values and dereference properly.
    2. Ensure that the `<link>` elements in the HTML head have the correct values and dereference properly.  
 2. Commit and push the RDF/XML, Turtle, N-Triples, JSON-LD, and HTML+RDFa files to your working GitHub branch.
-3. Make a pull request. The UWLSWD team can use this pull request to review and approve the changes that were made.
-4. Once the pull request has been reviewed, merge the pull request and delete the remote and local branches.  
-5. If changes have been made to the DataCite metadata, push the updated DataCite metadata file to GitHub.
 
-For naming and storage guidelines, see [naming conventions](05_naming_conventions).
+## 6. Turn on or confirm GitHub pages settings for the repository
 
-## 6. Complete DOI registration or update
+Repository settings:
+- **Repository visibility must be set to public.**
+
+Repository > GitHub pages settings:
+- **GitHub Pages for the repository must be configured to deploy from a branch.**
+- **GitHub Pages must be configured to deploy from the main branch `/` (root).**
+
+## 7. If updating a published resource, make and merge a pull request
+
+Make a pull request. The UWLSWD team can use this pull request to review and approve the changes that were made. 
+
+- **Confirm that only commits with the changes you intended are included in your pull request.**
+- **Request that UWLSWD team members review your pull request.**
+
+See GitHub docs [Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) for additional information about creating a pull request. Ask a UWLSWD repository administrator if you have any questions about creating a pull request.
+
+Once the pull request has been reviewed, merge the pull request, delete your branch on the remote, and delete your local copy of the branch. See GitHub docs [Merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request) for additional information about merging a pull request. Ask a UWLSWD repository administrator if you have any questions about merging a pull request.
+
+If changes have been made to the DataCite metadata, push the updated DataCite metadata file to GitHub prior to registering or updating the DOI in the next step. (For DataCite XML naming and storage guidelines, see [naming conventions](05_naming_conventions).)
+
+## 8. Complete DOI registration or update
 
 Complete the DOI registration and ensure that the DOI dereferences to the correct URL.
 
