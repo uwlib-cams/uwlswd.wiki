@@ -13,3 +13,4 @@ Published UWLSWD resources range from descriptions of archival and digital colle
 - [Versioning](06_versioning)
 - [Tools and Reference](07_tools_and_reference)
 - [Notes](08_notes)
+- [Newspaper Genre List publishing workflow](09_ngl_workflow)
