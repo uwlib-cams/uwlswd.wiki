@@ -11,7 +11,7 @@ The below STEPS \#1-10 and descriptions of STEPS are taken directly from the W3C
 
 Where available, information specific to UWLSWD linked-data publishing practices is added below these headings.
 
-For further information please contact ries07@uw.edu.
+For further information please contact cec23@uw.edu.
 
 ## STEP \#1 [PREPARE STAKEHOLDERS](https://www.w3.org/TR/ld-bp/#PREPARE):
 > Prepare stakeholders by explaining the process of creating and maintaining Linked Open Data.
