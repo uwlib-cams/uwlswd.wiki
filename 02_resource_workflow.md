@@ -87,7 +87,7 @@ Once changes have been made to the resource, commit and push these changes befor
 
 ## 3. Generate and upload DataCite metadata
 
-**For new resources, first generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file.*
+**For new resources, first generate a draft DOI in DataCite and insert the DOI as appropriate in the RDF/XML file. See internal documentation for [how to create and draft DOI](https://docs.google.com/document/d/1RYI4dsKXt3oBbPP1UUWQnWbe3WnMvVKzhPBpUwu9knI/edit?usp=drive_link).*
 
 Run [datacite_metadata.py](https://github.com/uwlib-cams/uwlswd/blob/main/py/datacite_metadata.py) to generate XML metadata conforming to the DataCite Metadata Schema for submission when registering the DOI.
 This script can process a single RDF file or a directory containing multiple RDF files and folders.
